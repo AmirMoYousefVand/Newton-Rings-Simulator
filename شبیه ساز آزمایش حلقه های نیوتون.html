@@ -1,0 +1,3035 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شبیه‌ساز جامع و مقاله علمی آزمایش اپتیکی حلقه‌های نیوتون | Newton's Rings Lab</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Vazirmatn -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- MathJax v3 Configuration & Script for Full LaTeX Support -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+            },
+            chtml: {
+                scale: 1.02,
+                mtextInheritFont: true
+            },
+            startup: {
+                pageReady: () => {
+                    return MathJax.startup.defaultPageReady();
+                }
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#152033',
+                            900: '#0f172a',
+                            950: '#080d1a',
+                        },
+                        pastel: {
+                            cyan: '#38bdf8',
+                            purple: '#c084fc',
+                            emerald: '#34d399',
+                            amber: '#fbbf24',
+                            rose: '#fb7185'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            font-family: 'Vazirmatn', sans-serif;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #0f172a;
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38bdf8;
+        }
+
+        /* Range Slider Styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            height: 6px;
+            border-radius: 999px;
+            background: #334155;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            background: #38bdf8;
+            margin-top: -6px;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+            border: 2px solid #0f172a;
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.18);
+            background: #7dd3fc;
+        }
+
+        /* Math Formula Blocks */
+        .math-box {
+            direction: ltr;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.92));
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            box-shadow: inset 0 1px 6px rgba(0, 0, 0, 0.6);
+            overflow-x: auto;
+        }
+        /* Ensure inline & display MathJax always stays LTR inside Persian RTL text */
+        mjx-container {
+            direction: ltr !important;
+            unicode-bidi: isolate !important;
+            display: inline-block;
+            vertical-align: middle;
+            margin: 0 2px;
+        }
+        mjx-container[display="true"] {
+            display: block !important;
+            margin: 0.55em 0 !important;
+        }
+        .svg-diagram-box {
+            background: radial-gradient(circle at center, rgba(30, 41, 59, 0.95) 0%, rgba(9, 14, 28, 0.98) 100%);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+        }
+        .glow-cyan {
+            box-shadow: 0 0 25px -5px rgba(56, 189, 248, 0.25);
+        }
+        .glow-purple {
+            box-shadow: 0 0 25px -5px rgba(192, 132, 252, 0.25);
+        }
+
+        /* Eyepiece Circular Mask Effect */
+        .eyepiece-ring {
+            box-shadow: 
+                inset 0 0 35px rgba(0,0,0,0.95),
+                0 0 0 6px #1e293b,
+                0 0 0 8px #334155,
+                0 10px 30px rgba(0,0,0,0.7);
+        }
+
+        /* Spectrum bar background */
+        .spectrum-gradient {
+            background: linear-gradient(to left, 
+                #7f00ff 0%, 
+                #0000ff 18%, 
+                #00ffff 34%, 
+                #00ff00 50%, 
+                #ffff00 68%, 
+                #ff7f00 82%, 
+                #ff0000 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-sky-500 selection:text-slate-950">
+
+    <!-- Top Header & Navigation -->
+    <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row items-center justify-between gap-4">
+            <!-- Brand / Title -->
+            <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400/20 via-purple-500/20 to-amber-400/20 border border-sky-400/40 flex items-center justify-center shadow-inner relative">
+                    <!-- Concentric Newton Rings SVG Icon -->
+                    <svg class="w-8 h-8 text-amber-400 animate-pulse" viewBox="0 0 100 100" fill="none">
+                        <circle cx="50" cy="50" r="44" stroke="currentColor" stroke-width="3" stroke-opacity="0.35"/>
+                        <circle cx="50" cy="50" r="34" stroke="#38bdf8" stroke-width="4" stroke-opacity="0.65"/>
+                        <circle cx="50" cy="50" r="24" stroke="currentColor" stroke-width="4.5" stroke-opacity="0.85"/>
+                        <circle cx="50" cy="50" r="14" stroke="#c084fc" stroke-width="5"/>
+                        <circle cx="50" cy="50" r="5" fill="#0f172a"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-lg sm:text-xl font-extrabold bg-gradient-to-l from-sky-300 via-purple-300 to-amber-300 bg-clip-text text-transparent">
+                            آزمایشگاه اپتیک موجی: حلقه‌های نیوتون
+                        </h1>
+                        <span class="hidden sm:inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                            V1.0.0
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-0.5">
+                        شبیه‌ساز تعاملی تداخل لایه‌های نازک، میکروسکوپ میکرومتری و تحلیل ریاضی و گرافیکی
+                    </p>
+                </div>
+            </div>
+
+            <!-- Main Navigation Tabs -->
+            <nav class="flex items-center bg-slate-950/90 p-1.5 rounded-2xl border border-slate-800 w-full md:w-auto justify-center gap-1 flex-wrap">
+                <button id="tabBtnSim" onclick="switchMainTab('simulator')" 
+                    class="flex-1 md:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 bg-gradient-to-l from-sky-500/20 to-purple-500/20 text-sky-300 border border-sky-400/40 shadow-md">
+                    <i class="fa-solid fa-microscope text-sky-400"></i>
+                    <span>شبیه‌ساز آزمایشگاه اپتیک</span>
+                </button>
+                <button onclick="openEyepieceFullscreen()" 
+                    class="flex-1 md:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30">
+                    <i class="fa-solid fa-expand text-amber-400"></i>
+                    <span>نمای تمام‌صفحه چشمی</span>
+                </button>
+                <button onclick="scrollToCalcDashboard()" 
+                    class="flex-1 md:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30">
+                    <i class="fa-solid fa-calculator text-emerald-400"></i>
+                    <span>محاسبات ($\lambda, R, C$)</span>
+                </button>
+                <button id="tabBtnPres" onclick="switchMainTab('presentation')" 
+                    class="flex-1 md:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 text-slate-400 hover:text-slate-200 border border-transparent">
+                    <i class="fa-solid fa-book-open-reader text-purple-400"></i>
+                    <span>بخش ارائه علمی و مقاله مرجع</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Custom Toast / Notification Banner -->
+    <div id="toastNotification" class="fixed bottom-5 left-5 z-[100] hidden transform transition-all duration-300 translate-y-2 opacity-0">
+        <div class="bg-slate-800/95 border border-sky-400/40 text-slate-100 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 backdrop-blur-md">
+            <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+            <span id="toastMessage" class="text-xs sm:text-sm font-medium"></span>
+        </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- DEDICATED FULLSCREEN MODAL FOR TRAVELING MICROSCOPE EYEPIECE            -->
+    <!-- ======================================================================= -->
+    <div id="eyepieceFullscreenModal" class="fixed inset-0 z-50 hidden bg-slate-950/98 backdrop-blur-xl flex flex-col justify-between overflow-y-auto p-4 sm:p-6">
+        <!-- Top Bar in Fullscreen -->
+        <div class="max-w-6xl w-full mx-auto flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800">
+            <div class="flex items-center gap-3">
+                <span class="w-3.5 h-3.5 rounded-full bg-emerald-400 animate-ping"></span>
+                <div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-slate-100 flex items-center gap-2">
+                        <i class="fa-solid fa-crosshairs text-sky-400"></i>
+                        <span>نمای تمام‌صفحه چشمی میکروسکوپ متحرک و ثبت مستقیم گزارش کار</span>
+                    </h2>
+                    <p class="text-xs text-slate-400">
+                        روی تصویر چشمی بکشید یا از پیچ میکرومتر استفاده کنید و مستقیماً $X_R$ و $X_L$ هر حلقه را در گزارش کار ثبت نمایید.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <!-- Zoom Buttons in Fullscreen -->
+                <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
+                    <span class="text-xs text-slate-400 px-2">بزرگنمایی:</span>
+                    <button onclick="setEyepieceZoom(1)" id="fsZoomBtn1" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40">1x</button>
+                    <button onclick="setEyepieceZoom(1.6)" id="fsZoomBtn2" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-400 border border-slate-700 hover:text-slate-200">1.6x</button>
+                    <button onclick="setEyepieceZoom(2.5)" id="fsZoomBtn3" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-400 border border-slate-700 hover:text-slate-200">2.5x</button>
+                </div>
+
+                <button onclick="closeEyepieceFullscreen()" class="px-4 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+                    <i class="fa-solid fa-compress"></i>
+                    <span>خروج از تمام‌صفحه (Esc)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Center Content: Large Eyepiece + Focused Vernier & Lab Logger -->
+        <div class="max-w-6xl w-full mx-auto my-auto py-4 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            
+            <!-- Large Circular Eyepiece View (7 Cols) -->
+            <div class="lg:col-span-7 flex flex-col items-center justify-center">
+                <div class="relative w-full max-w-[490px] aspect-square rounded-full overflow-hidden eyepiece-ring cursor-ew-resize select-none">
+                    <canvas id="fsRingsCanvas" width="540" height="540" class="w-full h-full block"></canvas>
+                    <!-- Overlay HUD inside Fullscreen Eyepiece -->
+                    <div class="absolute bottom-4 inset-x-0 flex justify-center pointer-events-none">
+                        <span id="fsEyepieceHUD" class="px-4 py-1.5 rounded-full bg-slate-950/90 border border-sky-500/40 text-xs sm:text-sm font-mono font-bold text-sky-300 shadow-lg" dir="ltr">
+                            X = +0.000 mm | I = 0.0%
+                        </span>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-400 mt-3 text-center">
+                    <i class="fa-solid fa-arrows-left-right text-sky-400 ml-1"></i>
+                    تار عنکبوتی را با موس یا لمس روی چشمی جابجا کنید تا دقیقاً وسط حلقه تاریک قرار گیرد.
+                </p>
+            </div>
+
+            <!-- Right Panel in Fullscreen: ONLY Vernier Scale, Micrometer Screw & Direct Lab Report Recording (5 Cols) -->
+            <div class="lg:col-span-5 flex flex-col gap-4">
+                
+                <!-- Card 1: Vernier Scale & Micrometer Screw -->
+                <div class="bg-slate-900/95 p-5 rounded-3xl border border-slate-800 shadow-2xl space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                        <span class="text-sm font-extrabold text-slate-100 flex items-center gap-2">
+                            <i class="fa-solid fa-ruler-horizontal text-amber-400"></i>
+                            خط‌کش ورنیه و پیچ میکرومتر
+                        </span>
+                        <span class="text-xs px-2.5 py-0.5 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30 font-mono" dir="ltr">
+                            LC = 0.001 mm
+                        </span>
+                    </div>
+
+                    <!-- Fullscreen Visual Vernier Scale Canvas -->
+                    <div class="w-full h-24 rounded-2xl overflow-hidden border border-slate-700 bg-slate-950">
+                        <canvas id="fsVernierCanvas" width="400" height="96" class="w-full h-full block"></canvas>
+                    </div>
+
+                    <!-- Continuous Micrometer Slider -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center text-xs sm:text-sm">
+                            <span class="text-slate-300 font-medium">مکان فعلی پیچ میکرومتر ($X$):</span>
+                            <span id="fsLabelMicrometerX" class="font-mono text-base font-extrabold text-emerald-400" dir="ltr">+0.000 mm</span>
+                        </div>
+                        <input id="fsSliderMicrometerX" type="range" min="-4.000" max="4.000" step="0.001" value="0" class="w-full">
+
+                        <!-- Fine & Coarse Step Buttons -->
+                        <div class="grid grid-cols-5 gap-1.5 pt-1" dir="ltr">
+                            <button onclick="nudgeMicrometer(-0.05)" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 border border-slate-700 transition">-50μm</button>
+                            <button onclick="nudgeMicrometer(-0.005)" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-mono text-sky-300 border border-slate-700 transition">-5μm</button>
+                            <button onclick="nudgeMicrometer(0, true)" class="py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-xs font-bold text-sky-300 border border-sky-500/40 transition">مرکز (0)</button>
+                            <button onclick="nudgeMicrometer(0.005)" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-mono text-sky-300 border border-slate-700 transition">+5μm</button>
+                            <button onclick="nudgeMicrometer(0.05)" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 border border-slate-700 transition">+50μm</button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Snap to Dark Ring Edge -->
+                    <div class="pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
+                        <span class="text-xs text-slate-400">پرش سریع روی حلقه انتخاب‌شده:</span>
+                        <div class="flex items-center gap-2">
+                            <button onclick="snapFullscreenRing('right')" class="px-3 py-1.5 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 text-purple-300 border border-purple-500/30 text-xs font-bold transition">
+                                لبه راست ($X_R$)
+                            </button>
+                            <button onclick="snapFullscreenRing('left')" class="px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 text-xs font-bold transition">
+                                لبه چپ ($X_L$)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Direct Recording in Lab Report (ثبت عدد در گزارش کار) -->
+                <div class="bg-slate-900/95 p-5 rounded-3xl border-2 border-emerald-500/40 shadow-2xl space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                        <span class="text-sm font-extrabold text-emerald-300 flex items-center gap-2">
+                            <i class="fa-solid fa-clipboard-check text-emerald-400"></i>
+                            ثبت عدد در گزارش کار آزمایشگاه
+                        </span>
+                        <span id="fsRecordedCountBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                            ۸ از ۸ حلقه ثبت شده
+                        </span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-3">
+                            <label for="fsRecordRingOrderSelect" class="text-xs sm:text-sm font-bold text-slate-200">
+                                ثبت مکان فعلی میکروسکوپ برای حلقه:
+                            </label>
+                            <select id="fsRecordRingOrderSelect" onchange="syncRingOrderSelects(this.value)" class="bg-slate-800 text-sky-300 font-bold text-xs sm:text-sm rounded-xl px-3.5 py-2 border border-sky-500/40 focus:outline-none">
+                                <option value="1">مرتبه m = 1</option>
+                                <option value="2">مرتبه m = 2</option>
+                                <option value="3">مرتبه m = 3</option>
+                                <option value="4">مرتبه m = 4</option>
+                                <option value="5">مرتبه m = 5</option>
+                                <option value="6">مرتبه m = 6</option>
+                                <option value="7">مرتبه m = 7</option>
+                                <option value="8">مرتبه m = 8</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 pt-1">
+                            <button onclick="recordCurrentPosition('R')" class="py-3 px-4 rounded-2xl bg-purple-500/25 hover:bg-purple-500/35 text-purple-200 border border-purple-400/50 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 shadow-lg">
+                                <i class="fa-solid fa-circle-plus text-purple-300"></i>
+                                <span>ثبت XR (راست)</span>
+                            </button>
+                            <button onclick="recordCurrentPosition('L')" class="py-3 px-4 rounded-2xl bg-sky-500/25 hover:bg-sky-500/35 text-sky-200 border border-sky-400/50 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 shadow-lg">
+                                <i class="fa-solid fa-circle-plus text-sky-300"></i>
+                                <span>ثبت XL (چپ)</span>
+                            </button>
+                        </div>
+
+                        <!-- Live Status of Currently Selected Ring m -->
+                        <div class="bg-slate-950/90 p-3 rounded-2xl border border-slate-800 grid grid-cols-3 gap-2 text-center font-mono text-xs" dir="ltr">
+                            <div>
+                                <div class="text-[10px] text-slate-400 font-sans">ثبت راست ($X_R$)</div>
+                                <div id="fsCurrentRingXR" class="font-bold text-purple-300 mt-0.5">--</div>
+                            </div>
+                            <div>
+                                <div class="text-[10px] text-slate-400 font-sans">ثبت چپ ($X_L$)</div>
+                                <div id="fsCurrentRingXL" class="font-bold text-sky-300 mt-0.5">--</div>
+                            </div>
+                            <div>
+                                <div class="text-[10px] text-slate-400 font-sans">قطر ($D_m$)</div>
+                                <div id="fsCurrentRingDm" class="font-bold text-emerald-300 mt-0.5">--</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Bottom Shortcut Footer in Fullscreen -->
+        <div class="max-w-6xl w-full mx-auto pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between text-xs text-slate-400 gap-2">
+            <span><i class="fa-solid fa-keyboard text-sky-400 ml-1"></i>راهنما: با کلیدهای چپ و راست کیبورد هم می‌توانید پیچ میکرومتر را با دقت $0.005\text{ mm}$ بچرخانید.</span>
+            <button onclick="closeEyepieceFullscreen(); scrollToCalcDashboard();" class="text-emerald-300 hover:underline font-bold flex items-center gap-1">
+                <span>مشاهده جدول گزارش کار و محاسبات طول موج و خمیدگی</span>
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- TAB 1: INTERACTIVE SCIENTIFIC SIMULATOR                                 -->
+    <!-- ======================================================================= -->
+    <main id="sectionSimulator" class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+        <!-- Quick Live Formula & Status Bar -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            <div class="glass-card rounded-2xl p-3.5 border-r-4 border-r-amber-400 flex flex-col justify-between">
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                    <span>منبع نور و طول موج ($\lambda$)</span>
+                    <span id="wavelengthColorDot" class="w-3.5 h-3.5 rounded-full inline-block border border-white/30" style="background:#ffbe00;"></span>
+                </div>
+                <div id="statLambda" class="text-base sm:text-lg font-extrabold text-amber-300 mt-1" dir="ltr">589.3 nm</div>
+                <div id="statSourceName" class="text-[11px] text-slate-400 truncate">لامپ بخار سدیم (خط D)</div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-3.5 border-r-4 border-r-sky-400 flex flex-col justify-between">
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                    <span>شعاع انحنای عدسی ($R$)</span>
+                    <i class="fa-solid fa-circle-half-stroke text-sky-400"></i>
+                </div>
+                <div id="statRadius" class="text-base sm:text-lg font-extrabold text-sky-300 mt-1" dir="ltr">1.000 m (1000 mm)</div>
+                <div class="text-[11px] text-slate-400">عدسی تخت-محدب اپتیکی</div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-3.5 border-r-4 border-r-purple-400 flex flex-col justify-between">
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                    <span>ضریب شکست محیط ($n$)</span>
+                    <i class="fa-solid fa-droplet text-purple-400"></i>
+                </div>
+                <div id="statRefractive" class="text-base sm:text-lg font-extrabold text-purple-300 mt-1" dir="ltr">n = 1.000</div>
+                <div id="statMediumName" class="text-[11px] text-slate-400">فیلم نازک هوا (Air)</div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-3.5 border-r-4 border-r-emerald-400 flex flex-col justify-between">
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                    <span>مکان رتیکل میکروسکوپ ($X$)</span>
+                    <i class="fa-solid fa-crosshairs text-emerald-400"></i>
+                </div>
+                <div id="statMicrometerX" class="text-base sm:text-lg font-extrabold text-emerald-300 mt-1" dir="ltr">+0.000 mm</div>
+                <div id="statThicknessAtX" class="text-[11px] text-slate-400" dir="ltr">t(r) = 0.0 nm</div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-3.5 border-r-4 border-r-rose-400 flex flex-col justify-between">
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                    <span>اختلاف راه نوری ($\text{OPD}$)</span>
+                    <i class="fa-solid fa-wave-square text-rose-400"></i>
+                </div>
+                <div id="statOPD" class="text-base sm:text-lg font-extrabold text-rose-300 mt-1" dir="ltr">Δ = 294.7 nm</div>
+                <div id="statOrderM" class="text-[11px] text-slate-400" dir="ltr">m = 0.00 (مرکز تاریک)</div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-3.5 border-r-4 border-r-indigo-400 flex flex-col justify-between">
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                    <span>شیب تئوری ($4R\lambda / n$)</span>
+                    <i class="fa-solid fa-chart-line text-indigo-400"></i>
+                </div>
+                <div id="statTheoreticalSlope" class="text-base sm:text-lg font-extrabold text-indigo-300 mt-1" dir="ltr">2.357 mm²</div>
+                <div class="text-[11px] text-slate-400">ثابت مربع قطر حلقه‌ها</div>
+            </div>
+        </div>
+
+        <!-- Main Simulator Workspace: 12-Column Responsive Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- RIGHT COLUMN (In RTL): Optical Canvases (7 Columns) -->
+            <div class="lg:col-span-7 space-y-6">
+                
+                <!-- 1. Traveling Microscope Eyepiece & Reticle View -->
+                <div class="glass-card rounded-3xl p-4 sm:p-5 glow-cyan">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-700/70">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></span>
+                            <h2 class="text-base sm:text-lg font-bold text-slate-100">
+                                نمای چشمی میکروسکوپ متحرک (Traveling Microscope Eyepiece)
+                            </h2>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs text-slate-400">بزرگنمایی:</span>
+                            <button onclick="setEyepieceZoom(1)" id="zoomBtn1" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40">1x</button>
+                            <button onclick="setEyepieceZoom(1.6)" id="zoomBtn2" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-400 border border-slate-700 hover:text-slate-200">1.6x</button>
+                            <button onclick="setEyepieceZoom(2.5)" id="zoomBtn3" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-400 border border-slate-700 hover:text-slate-200">2.5x</button>
+                            <!-- Fullscreen Button -->
+                            <button onclick="openEyepieceFullscreen()" class="px-3 py-1 rounded-xl text-xs font-extrabold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 flex items-center gap-1.5 transition shadow">
+                                <i class="fa-solid fa-expand"></i>
+                                <span>حالت تمام‌صفحه چشمی</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+                        <!-- Circular Microscope Eyepiece Canvas -->
+                        <div class="md:col-span-7 flex flex-col items-center justify-center">
+                            <div class="relative w-full max-w-[360px] aspect-square rounded-full overflow-hidden eyepiece-ring cursor-ew-resize select-none" id="eyepieceContainer">
+                                <canvas id="ringsCanvas" width="420" height="420" class="w-full h-full block"></canvas>
+                                <!-- Overlay HUD inside Eyepiece -->
+                                <div class="absolute bottom-3 inset-x-0 flex justify-center pointer-events-none">
+                                    <span id="eyepieceHUD" class="px-3 py-1 rounded-full bg-slate-950/85 border border-slate-700/80 text-[11px] font-mono text-sky-300 shadow" dir="ltr">
+                                        X = +0.000 mm | I = 0.0%
+                                    </span>
+                                </div>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-2.5 text-center">
+                                <i class="fa-solid fa-hand-pointer text-sky-400 ml-1"></i>
+                                می‌توانید مستقیماً روی دید چشمی بکشید یا دکمه <strong>«حالت تمام‌صفحه چشمی»</strong> را بزنید.
+                            </p>
+                        </div>
+
+                        <!-- Micrometer Drum, Vernier Readout & Quick Jump to Ring -->
+                        <div class="md:col-span-5 flex flex-col gap-3.5 bg-slate-900/80 p-4 rounded-2xl border border-slate-800">
+                            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                                <span class="text-xs font-bold text-slate-300">
+                                    <i class="fa-solid fa-ruler-horizontal text-amber-400 ml-1.5"></i>
+                                    خط‌کش ورنیه و پیچ میکرومتر
+                                </span>
+                                <span class="text-[11px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30" dir="ltr">
+                                    دقت: 0.001 mm
+                                </span>
+                            </div>
+
+                            <!-- Visual Vernier Scale Canvas -->
+                            <div class="w-full h-20 rounded-xl overflow-hidden border border-slate-700 bg-slate-950">
+                                <canvas id="vernierCanvas" width="320" height="80" class="w-full h-full block"></canvas>
+                            </div>
+
+                            <!-- Coarse & Fine Micrometer Controls -->
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-slate-400">حرکت افقی میکروسکوپ ($X$):</span>
+                                    <span id="labelMicrometerX" class="font-mono font-bold text-emerald-400" dir="ltr">+0.000 mm</span>
+                                </div>
+                                <input id="sliderMicrometerX" type="range" min="-4.000" max="4.000" step="0.001" value="0" class="w-full">
+                                
+                                <!-- Fine Step Buttons -->
+                                <div class="grid grid-cols-5 gap-1.5 pt-1" dir="ltr">
+                                    <button onclick="nudgeMicrometer(-0.05)" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 border border-slate-700 transition" title="گام درشت به چپ">-50μm</button>
+                                    <button onclick="nudgeMicrometer(-0.005)" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-sky-300 border border-slate-700 transition" title="گام ظریف به چپ">-5μm</button>
+                                    <button onclick="nudgeMicrometer(0, true)" class="py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-xs font-bold text-sky-300 border border-sky-500/40 transition">مرکز (0)</button>
+                                    <button onclick="nudgeMicrometer(0.005)" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-sky-300 border border-slate-700 transition" title="گام ظریف به راست">+5μm</button>
+                                    <button onclick="nudgeMicrometer(0.05)" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 border border-slate-700 transition" title="گام درشت به راست">+50μm</button>
+                                </div>
+                            </div>
+
+                            <!-- Quick Snap to Dark Ring m -->
+                            <div class="pt-2 border-t border-slate-800 space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs text-slate-300 font-medium">تنظیم سریع روی حلقه تاریک ($m$):</span>
+                                    <select id="quickRingSelect" class="bg-slate-800 text-slate-200 text-xs rounded-lg px-2.5 py-1 border border-slate-700 focus:outline-none focus:border-sky-400">
+                                        <option value="1">حلقه تاریک m = 1</option>
+                                        <option value="2">حلقه تاریک m = 2</option>
+                                        <option value="3">حلقه تاریک m = 3</option>
+                                        <option value="4">حلقه تاریک m = 4</option>
+                                        <option value="5">حلقه تاریک m = 5</option>
+                                        <option value="6">حلقه تاریک m = 6</option>
+                                        <option value="7">حلقه تاریک m = 7</option>
+                                        <option value="8">حلقه تاریک m = 8</option>
+                                        <option value="9">حلقه تاریک m = 9</option>
+                                        <option value="10">حلقه تاریک m = 10</option>
+                                    </select>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="snapToDarkRing('right')" class="py-1.5 px-2 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 text-purple-300 border border-purple-500/30 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                        <span>لبه راست ($X_R$)</span>
+                                    </button>
+                                    <button onclick="snapToDarkRing('left')" class="py-1.5 px-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+                                        <span>لبه چپ ($X_L$)</span>
+                                        <i class="fa-solid fa-arrow-left"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Radial Intensity Profile & Live Wave Superposition Graph -->
+                    <div class="mt-5 pt-4 border-t border-slate-800">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-bold text-slate-300 flex items-center gap-1.5">
+                                <i class="fa-solid fa-wave-square text-sky-400"></i>
+                                اسیلوسکوپ زنده برهم‌نهی امواج ($E_1, E_2, E_{\text{sum}}$) و پروفایل شدت شعاعی $I(x)$
+                            </span>
+                            <span id="intensityEquationBadge" class="text-xs text-sky-300 bg-slate-900 px-3 py-1 rounded-lg border border-slate-800" dir="ltr">
+                                <span id="eqReflected">$$I(r) = I_0 \sin^2\left(\frac{2\pi n \, t(r)}{\lambda}\right)$$</span>
+                                <span id="eqTransmitted" class="hidden">$$I(r) = I_0 \left[1 - \gamma \sin^2\left(\frac{2\pi n \, t(r)}{\lambda}\right)\right]$$</span>
+                            </span>
+                        </div>
+                        <div class="w-full h-48 bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden relative">
+                            <canvas id="intensityGraphCanvas" width="760" height="192" class="w-full h-full block"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Interactive 2D Apparatus Schematic & Ray Tracing Diagram -->
+                <div class="glass-card rounded-3xl p-4 sm:p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <h3 class="text-sm sm:text-base font-bold text-slate-100 flex items-center gap-2">
+                            <i class="fa-solid fa-diagram-project text-purple-400"></i>
+                            شمای فنی دستگاه آزمایش و پرتوافکنی لایه نازک گُوه‌ای (Air Wedge Ray Diagram)
+                        </h3>
+                        <span class="text-xs text-slate-400">
+                            بزرگنمایی ناحیه تماس عدسی و تیغه شیشه‌ای تخت
+                        </span>
+                    </div>
+                    <div class="w-full h-64 sm:h-72 bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden">
+                        <canvas id="apparatusCanvas" width="760" height="288" class="w-full h-full block"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- LEFT COLUMN (In RTL): Parameter Controls & Data Logger (5 Columns) -->
+            <div class="lg:col-span-5 space-y-6">
+
+                <!-- 1. Optical Parameters Control Panel -->
+                <div class="glass-card rounded-3xl p-4 sm:p-5 glow-purple space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-700/70 pb-3">
+                        <h2 class="text-base sm:text-lg font-bold text-slate-100 flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-purple-400"></i>
+                            پنل تنظیمات فیزیکی دستگاه اپتیک
+                        </h2>
+                        <button onclick="resetOpticalDefaults()" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition flex items-center gap-1">
+                            <i class="fa-solid fa-rotate-left text-sky-400"></i>
+                            <span>مقادیر استاندارد</span>
+                        </button>
+                    </div>
+
+                    <!-- Light Source Preset Selector -->
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-slate-300 block">
+                            ۱. انتخاب چشمه نور آزمایشگاهی (Light Source):
+                        </label>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                            <button onclick="selectLampPreset('sodium')" id="lampBtn_sodium" class="p-2 rounded-xl border text-right transition flex items-center gap-2 bg-amber-500/20 border-amber-400 text-amber-200">
+                                <span class="w-3 h-3 rounded-full bg-[#ffbe00] shrink-0"></span>
+                                <div class="truncate">
+                                    <div class="text-xs font-bold">بخار سدیم (D)</div>
+                                    <div class="text-[10px] opacity-80" dir="ltr">589.3 nm</div>
+                                </div>
+                            </button>
+                            <button onclick="selectLampPreset('hene')" id="lampBtn_hene" class="p-2 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:border-slate-600 text-right transition flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-[#ff2a1a] shrink-0"></span>
+                                <div class="truncate">
+                                    <div class="text-xs font-bold">لیزر He-Ne</div>
+                                    <div class="text-[10px] opacity-80" dir="ltr">632.8 nm</div>
+                                </div>
+                            </button>
+                            <button onclick="selectLampPreset('mercury_green')" id="lampBtn_mercury_green" class="p-2 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:border-slate-600 text-right transition flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-[#5eff00] shrink-0"></span>
+                                <div class="truncate">
+                                    <div class="text-xs font-bold">جیوه سبز</div>
+                                    <div class="text-[10px] opacity-80" dir="ltr">546.1 nm</div>
+                                </div>
+                            </button>
+                            <button onclick="selectLampPreset('mercury_blue')" id="lampBtn_mercury_blue" class="p-2 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:border-slate-600 text-right transition flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-[#2e3bff] shrink-0"></span>
+                                <div class="truncate">
+                                    <div class="text-xs font-bold">جیوه آبی-بنفش</div>
+                                    <div class="text-[10px] opacity-80" dir="ltr">435.8 nm</div>
+                                </div>
+                            </button>
+                            <button onclick="selectLampPreset('white')" id="lampBtn_white" class="col-span-2 sm:col-span-2 p-2 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:border-slate-600 text-right transition flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-4 h-4 rounded-full spectrum-gradient shrink-0 border border-white/40"></span>
+                                    <div>
+                                        <div class="text-xs font-bold">چشمه نور سفید (پلی‌کروماتیک)</div>
+                                        <div class="text-[10px] opacity-80">تداخل رنگی طیف مرئی (400nm - 700nm)</div>
+                                    </div>
+                                </div>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-white/10 text-white">طیف کامل</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Continuous Wavelength Slider -->
+                    <div id="wavelengthSliderBox" class="bg-slate-900/90 p-3.5 rounded-2xl border border-slate-800 space-y-2">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-slate-300 font-medium">تنظیم دقیق طول موج تک‌فام ($\lambda$):</span>
+                            <span id="labelWavelength" class="font-mono font-bold text-amber-300" dir="ltr">589.3 nm</span>
+                        </div>
+                        <div class="h-2.5 w-full rounded-full spectrum-gradient p-0.5"></div>
+                        <input id="sliderWavelength" type="range" min="380" max="750" step="0.1" value="589.3" class="w-full">
+                    </div>
+
+                    <!-- Radius of Curvature (R) Slider -->
+                    <div class="bg-slate-900/90 p-3.5 rounded-2xl border border-slate-800 space-y-2">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-slate-300 font-medium">۲. شعاع انحنای عدسی تخت-محدب ($R$):</span>
+                            <span id="labelRadiusR" class="font-mono font-bold text-sky-300" dir="ltr">1.000 m (1000 mm)</span>
+                        </div>
+                        <input id="sliderRadiusR" type="range" min="0.40" max="2.50" step="0.05" value="1.00" class="w-full">
+                        <div class="flex justify-between text-[10px] text-slate-500" dir="ltr">
+                            <span>0.40 m (انحنای زیاد)</span>
+                            <span>1.00 m (استاندارد)</span>
+                            <span>2.50 m (تخت‌تر)</span>
+                        </div>
+                    </div>
+
+                    <!-- Medium Refractive Index (n) Selector & Slider -->
+                    <div class="bg-slate-900/90 p-3.5 rounded-2xl border border-slate-800 space-y-2.5">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-slate-300 font-medium">۳. ضریب شکست محیط بین عدسی و تیغه ($n$):</span>
+                            <span id="labelRefractiveN" class="font-mono font-bold text-purple-300" dir="ltr">n = 1.000</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-1.5">
+                            <button onclick="setMediumN(1.000, 'فیلم نازک هوا (Air)')" class="py-1.5 px-2 rounded-lg text-[11px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40 transition" id="medBtn_1000">هوا (1.00)</button>
+                            <button onclick="setMediumN(1.333, 'آب مقطر (Water)')" class="py-1.5 px-2 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-700 hover:border-slate-500 transition" id="medBtn_1333">آب (1.333)</button>
+                            <button onclick="setMediumN(1.473, 'گلیسیرین (Glycerin)')" class="py-1.5 px-2 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-700 hover:border-slate-500 transition" id="medBtn_1473">گلیسیرین (1.47)</button>
+                            <button onclick="setMediumN(1.515, 'روغن سدر (Cedar Oil)')" class="py-1.5 px-2 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-700 hover:border-slate-500 transition" id="medBtn_1515">روغن (1.515)</button>
+                        </div>
+                        <input id="sliderRefractiveN" type="range" min="1.000" max="1.750" step="0.001" value="1.000" class="w-full">
+                    </div>
+
+                    <!-- Viewing Mode (Reflected vs Transmitted) & Dust Gap t0 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="bg-slate-900/90 p-3.5 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                            <span class="text-xs text-slate-300 font-medium mb-2">۴. مد مشاهده پرتوها:</span>
+                            <div class="grid grid-cols-2 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
+                                <button id="modeBtnReflected" onclick="setObservationMode('reflected')" class="py-1.5 rounded-lg text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40 transition">
+                                    نور بازتابی
+                                </button>
+                                <button id="modeBtnTransmitted" onclick="setObservationMode('transmitted')" class="py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 transition">
+                                    نور عبوری
+                                </button>
+                            </div>
+                            <span id="modeSubLabel" class="text-[10px] text-slate-400 mt-1.5">
+                                مرکز تاریک (تغییر فاز $\pi$ رادیان)
+                            </span>
+                        </div>
+
+                        <div class="bg-slate-900/90 p-3.5 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                            <div class="flex justify-between items-center text-xs mb-1">
+                                <span class="text-slate-300 font-medium">۵. فاصله گرد و غبار ($t_0$):</span>
+                                <span id="labelGapT0" class="font-mono font-bold text-rose-300" dir="ltr">0 nm</span>
+                            </div>
+                            <input id="sliderGapT0" type="range" min="0" max="350" step="5" value="0" class="w-full">
+                            <span class="text-[10px] text-slate-400 mt-1">
+                                شبیه‌سازی عدم تماس کامل در مرکز ($t_0 > 0$)
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Experimental Data Logger & Linear Regression (D_m^2 vs m) -->
+                <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/70 pb-3">
+                        <div>
+                            <h2 class="text-base font-bold text-slate-100 flex items-center gap-2">
+                                <i class="fa-solid fa-table-list text-emerald-400"></i>
+                                جدول گزارش کار و ثبت داده‌های آزمایش ($m = 1 \dots 8$)
+                            </h2>
+                            <p class="text-[11px] text-slate-400">
+                                موقعیت راست ($X_R$) و چپ ($X_L$) هر حلقه تاریک را ثبت کنید تا $D_m = |X_R - X_L|$ و $D_m^2$ محاسبه شود.
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="autoPopulateLabData()" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                <span>ثبت خودکار نمونه</span>
+                            </button>
+                            <button onclick="clearLabData()" class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-bold transition" title="پاک کردن جدول">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Manual Record Bar for Current Micrometer Position -->
+                    <div class="bg-slate-900/90 p-3 rounded-2xl border border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs text-slate-300">ثبت مکان فعلی میکروسکوپ برای حلقه:</span>
+                            <select id="recordRingOrderSelect" onchange="syncRingOrderSelects(this.value)" class="bg-slate-800 text-sky-300 font-bold text-xs rounded-lg px-2.5 py-1.5 border border-slate-700">
+                                <option value="1">مرتبه m = 1</option>
+                                <option value="2">مرتبه m = 2</option>
+                                <option value="3">مرتبه m = 3</option>
+                                <option value="4">مرتبه m = 4</option>
+                                <option value="5">مرتبه m = 5</option>
+                                <option value="6">مرتبه m = 6</option>
+                                <option value="7">مرتبه m = 7</option>
+                                <option value="8">مرتبه m = 8</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="recordCurrentPosition('R')" class="px-3 py-1.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 border border-purple-500/40 text-xs font-bold transition">
+                                ثبت XR (راست)
+                            </button>
+                            <button onclick="recordCurrentPosition('L')" class="px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 text-xs font-bold transition">
+                                ثبت XL (چپ)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Data Table with LaTeX Headers -->
+                    <div class="overflow-x-auto max-h-60 overflow-y-auto rounded-xl border border-slate-800">
+                        <table class="w-full text-center text-xs">
+                            <thead class="bg-slate-900 text-slate-300 sticky top-0 border-b border-slate-800">
+                                <tr>
+                                    <th class="py-2 px-2">مرتبه ($m$)</th>
+                                    <th class="py-2 px-2">$X_R\text{ (mm)}$</th>
+                                    <th class="py-2 px-2">$X_L\text{ (mm)}$</th>
+                                    <th class="py-2 px-2 text-sky-300">$D_m = |X_R - X_L|$</th>
+                                    <th class="py-2 px-2 text-amber-300">$D_m^2\text{ (mm}^2\text{)}$</th>
+                                </tr>
+                            </thead>
+                            <tbody id="labDataTableBody" class="divide-y divide-slate-800/70 bg-slate-950/60">
+                                <!-- Populated via JS with LaTeX formatting -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Linear Regression Chart (D_m^2 vs m) & Calculated Results -->
+                    <div class="space-y-3 pt-2 border-t border-slate-800">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-slate-300">
+                                <i class="fa-solid fa-chart-scatter text-amber-400 ml-1"></i>
+                                نمودار خطی مجذور قطر بر حسب شماره حلقه ($D_m^2$ بر حسب $m$)
+                            </span>
+                            <span id="regressionSlopeText" class="text-xs font-mono text-emerald-400 font-bold" dir="ltr">
+                                S = -- mm²
+                            </span>
+                        </div>
+                        <div class="w-full h-44 bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden">
+                            <canvas id="regressionCanvas" width="520" height="176" class="w-full h-full block"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- STREAMLINED, CLEAR & LATEX-POWERED CALCULATIONS SECTION             -->
+        <!-- =================================================================== -->
+        <section id="calculationDashboard" class="glass-card rounded-3xl p-5 sm:p-7 border-t-4 border-t-emerald-400 glow-cyan space-y-6 mt-8">
+            <!-- Clean Header -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 shrink-0">
+                        <i class="fa-solid fa-square-root-variable text-xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-base sm:text-xl font-extrabold text-slate-100">
+                            بخش محاسبات آزمایشگاهی
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-0.5">
+                            استخراج خلاصه، شفاف و گام‌به‌گام <strong>طول موج نور ($\lambda$)</strong> به دو روش (ریاضی و گراف) + <strong>شعاع انحنا ($R$) و خمیدگی شیشه ($C$)</strong>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step p Selector -->
+                <div class="flex items-center gap-2 bg-slate-900/90 px-3.5 py-2 rounded-2xl border border-slate-800 self-start md:self-auto">
+                    <label for="calcStepPSelect" class="text-xs text-slate-300 font-medium">فاصله جفت‌حلقه‌ها ($p$):</label>
+                    <select id="calcStepPSelect" onchange="updateDetailedCalculations()" class="bg-slate-800 text-emerald-300 font-bold text-xs rounded-xl px-2.5 py-1 border border-slate-700">
+                        <option value="auto">بهینه استاندارد (p = 4)</option>
+                        <option value="3">گام p = 3</option>
+                        <option value="2">گام p = 2</option>
+                        <option value="1">حلقه‌های متوالی (p = 1)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Warning if fewer than 2 rings recorded -->
+            <div id="calcInsufficientWarning" class="hidden p-5 rounded-2xl bg-rose-500/15 border border-rose-500/40 text-center space-y-2">
+                <div class="text-rose-300 font-bold text-sm">
+                    <i class="fa-solid fa-triangle-exclamation ml-1"></i>
+                    برای انجام محاسبات حداقل ۲ حلقه تاریک باید در جدول گزارش کار ثبت شده باشد!
+                </div>
+                <button onclick="autoPopulateLabData()" class="px-4 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold transition">
+                    ثبت خودکار داده‌های نمونه
+                </button>
+            </div>
+
+            <!-- STREAMLINED MAIN CALCULATION CONTENT -->
+            <div id="calcMainContent" class="space-y-6">
+
+                <!-- 1. THREE-CARD SUMMARY OF THE TWO WAVELENGTH METHODS + CURVATURE -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                    
+                    <!-- Card 1: Method 1 - Mathematical Method for Wavelength (lambda) -->
+                    <div class="bg-slate-900/85 rounded-2xl p-5 border border-emerald-500/30 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs sm:text-sm font-extrabold text-emerald-300 flex items-center gap-1.5">
+                                    <span class="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xs">۱</span>
+                                    محاسبه طول موج ($\lambda$) به روش ریاضی
+                                </span>
+                                <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">تفاضل جفت‌حلقه‌ها</span>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-6">
+                                با کم کردن مجذور قطر دو حلقه با فاصله $p$، اثر گرد و غبار مرکز حذف شده و از میانگین $\overline{\Delta D^2 / p}$ طول موج به دست می‌آید:
+                            </p>
+                            <div class="math-box p-2.5 rounded-xl text-xs sm:text-sm">
+                                $$\lambda_{\text{math}} = \frac{n \cdot \left(D_{m+p}^2 - D_m^2\right)}{4 \cdot p \cdot R}$$
+                            </div>
+                        </div>
+                        <div id="mathLambdaLaTeXBox" class="math-box p-3 rounded-xl border-emerald-500/40 text-xs sm:text-sm text-emerald-200">
+                            <!-- Dynamically rendered with MathJax -->
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Method 2 - Graphical Method for Wavelength (lambda) -->
+                    <div class="bg-slate-900/85 rounded-2xl p-5 border border-sky-500/30 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs sm:text-sm font-extrabold text-sky-300 flex items-center gap-1.5">
+                                    <span class="w-6 h-6 rounded-lg bg-sky-500/20 text-sky-300 flex items-center justify-center text-xs">۲</span>
+                                    محاسبه طول موج ($\lambda$) با گراف
+                                </span>
+                                <span class="text-[11px] px-2 py-0.5 rounded bg-sky-500/15 text-sky-300">شیب خط رگرسیون $S$</span>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-6">
+                                در نمودار خطی $D_m^2$ بر حسب شماره حلقه $m$، شیب بهترین خط گذرنده از نقاط برابر $S = \frac{\Delta(D_m^2)}{\Delta m} = \frac{4\lambda R}{n}$ است:
+                            </p>
+                            <div class="math-box p-2.5 rounded-xl text-xs sm:text-sm">
+                                $$S = \frac{\Delta D^2}{\Delta m} \implies \lambda_{\text{graph}} = \frac{n \cdot S}{4 R}$$
+                            </div>
+                        </div>
+                        <div id="graphLambdaLaTeXBox" class="math-box p-3 rounded-xl border-sky-500/40 text-xs sm:text-sm text-sky-200">
+                            <!-- Dynamically rendered with MathJax -->
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Radius of Curvature (R) & Glass Curvature (C = 1/R) -->
+                    <div class="bg-slate-900/85 rounded-2xl p-5 border border-purple-500/30 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs sm:text-sm font-extrabold text-purple-300 flex items-center gap-1.5">
+                                    <span class="w-6 h-6 rounded-lg bg-purple-500/20 text-purple-300 flex items-center justify-center text-xs">۳</span>
+                                    شعاع عدسی ($R$) و خمیدگی شیشه ($C$)
+                                </span>
+                                <span class="text-[11px] px-2 py-0.5 rounded bg-purple-500/15 text-purple-300">$C = \frac{1}{R}$</span>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-6">
+                                با معلوم بودن طول موج چشمه نور ($\lambda$)، شعاع انحنای عدسی ($R$)، ضریب خمیدگی شیشه ($C$) و خیز قوس ($h_m$) عبارت‌اند از:
+                            </p>
+                            <div class="math-box p-2.5 rounded-xl text-xs sm:text-sm">
+                                $$R = \frac{n \cdot S}{4 \lambda} \quad , \quad C = \frac{1}{R} \quad , \quad h_m = \frac{D_m^2}{8R}$$
+                            </div>
+                        </div>
+                        <div id="curvatureLaTeXBox" class="math-box p-3 rounded-xl border-purple-500/40 text-xs sm:text-sm text-purple-200">
+                            <!-- Dynamically rendered with MathJax -->
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- 2. CONCISE MATHJAX TABLES: PAIRWISE TABLE & FINAL COMPARISON TABLE -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    
+                    <!-- Pairwise Mathematical Table (LaTeX Rendered) (6 Cols) -->
+                    <div class="lg:col-span-6 bg-slate-900/80 rounded-2xl p-4 border border-slate-800 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs sm:text-sm font-bold text-emerald-300 flex items-center gap-2">
+                                <i class="fa-solid fa-table text-emerald-400"></i>
+                                جدول محاسبات روش ریاضی
+                            </h3>
+                            <span id="pairTableSubtitle" class="text-[11px] text-slate-400"></span>
+                        </div>
+                        <div class="overflow-x-auto rounded-xl border border-slate-800">
+                            <table class="w-full text-center text-xs">
+                                <thead class="bg-slate-950 text-slate-300 border-b border-slate-800">
+                                    <tr>
+                                        <th class="py-2 px-2">جفت $(m, m+p)$</th>
+                                        <th class="py-2 px-2">گام ($p$)</th>
+                                        <th class="py-2 px-2 text-sky-300">$\Delta D^2 = D_{m+p}^2 - D_m^2\text{ (mm}^2\text{)}$</th>
+                                        <th class="py-2 px-2 text-amber-300">$\lambda_k\text{ (nm)}$</th>
+                                        <th class="py-2 px-2 text-purple-300">$R_k\text{ (m)}$</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pairwiseCalcTableBody" class="divide-y divide-slate-800/70 bg-slate-950/60">
+                                    <!-- Populated via JS with LaTeX math -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Final Summary Comparison Table (LaTeX Rendered) (6 Cols) -->
+                    <div class="lg:col-span-6 bg-slate-900/80 rounded-2xl p-4 border border-slate-800 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs sm:text-sm font-bold text-sky-300 flex items-center gap-2">
+                                <i class="fa-solid fa-scale-balanced text-sky-400"></i>
+                                جدول مقایسه نهایی نتایج (مقدار واقعی، روش ریاضی و روش گراف)
+                            </h3>
+                            <span class="text-[11px] text-slate-400">خروجی نهایی گزارش کار</span>
+                        </div>
+                        <div class="overflow-x-auto rounded-xl border border-slate-800">
+                            <table class="w-full text-center text-xs">
+                                <thead class="bg-slate-950 text-slate-300 border-b border-slate-800">
+                                    <tr>
+                                        <th class="py-2 px-2 text-right">کمیت فیزیکی</th>
+                                        <th class="py-2 px-2 text-slate-400">مقدار واقعی</th>
+                                        <th class="py-2 px-2 text-emerald-300">روش ریاضی</th>
+                                        <th class="py-2 px-2 text-sky-300">روش گراف ($S$)</th>
+                                        <th class="py-2 px-2 text-amber-300">خطای نسبی</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="finalComparisonTableBody" class="divide-y divide-slate-800/70 bg-slate-950/60">
+                                    <!-- Populated via JS with LaTeX math -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================================================================= -->
+    <!-- TAB 2: INTERACTIVE PRESENTATION & COMPREHENSIVE SCIENTIFIC ARTICLE      -->
+    <!-- ======================================================================= -->
+    <main id="sectionPresentation" class="hidden flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+        
+        <!-- Presentation Control Header -->
+        <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4 border border-purple-500/30 glow-purple">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-purple-500/20 border border-purple-400/40 flex items-center justify-center text-purple-300">
+                    <i class="fa-solid fa-chalkboard-user text-xl"></i>
+                </div>
+                <div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-slate-100">
+                        مقاله جامع علمی و ارائه دانشگاهی آزمایش حلقه‌های نیوتون
+                    </h2>
+                    <p class="text-xs text-slate-400">
+                        شامل تئوری کامل تداخل لایه‌های نازک، اثبات فرمول‌ها، شرح وسایل، روش آزمایش و تحلیل خطاها
+                    </p>
+                </div>
+            </div>
+
+            <!-- View Mode Switcher: Slide Deck vs Full Article -->
+            <div class="flex items-center gap-2 bg-slate-950 p-1.5 rounded-2xl border border-slate-800">
+                <button id="viewModeSlidesBtn" onclick="setPresentationViewMode('slides')" class="px-4 py-2 rounded-xl text-xs font-bold bg-purple-500/25 text-purple-200 border border-purple-400/40 transition flex items-center gap-2">
+                    <i class="fa-solid fa-tv"></i>
+                    <span>حالت اسلاید ارائه (Presentation)</span>
+                </button>
+                <button id="viewModeArticleBtn" onclick="setPresentationViewMode('article')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-slate-200 transition flex items-center gap-2">
+                    <i class="fa-solid fa-scroll"></i>
+                    <span>نمایش یکپارچه مقاله کامل</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Slide Navigation Bar (Only visible in Slide Mode) -->
+        <div id="slideNavControls" class="glass-card rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2 flex-wrap justify-center">
+                <button onclick="changeSlide(-1)" id="prevSlideBtn" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition flex items-center gap-2">
+                    <i class="fa-solid fa-chevron-right"></i>
+                    <span>اسلاید قبلی</span>
+                </button>
+                <div id="slideIndicators" class="flex items-center gap-1.5 px-2">
+                    <!-- Populated by JS -->
+                </div>
+                <button onclick="changeSlide(1)" id="nextSlideBtn" class="px-4 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 text-xs font-bold border border-sky-400/40 transition flex items-center gap-2">
+                    <span>اسلاید بعدی</span>
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+            </div>
+            <div class="text-xs text-slate-400 font-medium">
+                اسلاید <span id="currentSlideNum" class="text-sky-300 font-bold">۱</span> از <span class="text-slate-200 font-bold">۸</span>
+                <span class="hidden md:inline-block mr-2 text-[11px] text-slate-500">(می‌توانید از کلیدهای جهت‌نمای کیبورد هم استفاده کنید)</span>
+            </div>
+        </div>
+
+        <!-- SLIDES / ARTICLE SECTIONS CONTAINER -->
+        <div id="slidesWrapper" class="space-y-8">
+
+            <!-- SLIDE 1 -->
+            <article class="pres-slide glass-card rounded-3xl p-6 sm:p-8 border-t-4 border-t-sky-400 space-y-6" data-slide="0">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 flex items-center justify-center font-black text-lg">۱</span>
+                        <div>
+                            <h3 class="text-lg sm:text-2xl font-extrabold text-sky-300">حلقه‌های نیوتون چیست؟ (توضیح ساده و شهودی)</h3>
+                            <p class="text-xs text-slate-400">چطور یک لایه بسیار نازک از هوا بین دو شیشه، حلقه‌های روشن و تاریک می‌سازد؟</p>
+                        </div>
+                    </div>
+                    <span class="text-xs px-3 py-1 rounded-full bg-sky-500/10 text-sky-300 border border-sky-400/30">اسلاید ۱ از ۸: درک شهودی پدیده</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-7 space-y-4 text-sm sm:text-base leading-8 text-slate-200 text-justify">
+                        <p>
+                            حتماً تا به حال رنگ‌های زیبای روی <strong>حباب صابون</strong> یا لکه نازک بنزین روی آب باران را دیده‌اید. این رنگ‌ها ناشی از رنگدانه نیستند، بلکه به خاطر پدیده‌ای به نام <strong class="text-sky-300">«تداخل در لایه‌های نازک» (Thin-Film Interference)</strong> به وجود می‌آیند؛ یعنی امواج نوری که از سطح رویی و سطح زیرین یک لایه بسیار نازک بازتاب می‌شوند، روی هم می‌افتند و یکدیگر را تقویت (روشن) یا خنثی (تاریک) می‌کنند.
+                        </p>
+                        <p>
+                            حالا تصور کنید یک <strong>عدسی تخت-محدب</strong> (که یک طرفش صاف و طرف دیگرش کمی برجسته و کروی است) را روی یک <strong>تیغه شیشه‌ای کاملاً صاف</strong> قرار دهیم. درست در نقطه وسط، عدسی با شیشه در تماس است ($t = 0$)؛ اما هر چه به سمت لبه‌ها حرکت کنیم، بین سطح خمیده عدسی و شیشه صاف، یک <strong class="text-amber-300">لایه نازک گُوه‌ای‌شکل از هوا (Air Wedge)</strong> شکل می‌گیرد که ضخامت آن ($t$) کم‌کم زیاد می‌شود.
+                        </p>
+
+                        <div class="bg-slate-900/90 p-4 rounded-2xl border-r-4 border-r-emerald-400 space-y-2">
+                            <h4 class="font-bold text-emerald-300 text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-lightbulb"></i>
+                                چرا فریزهای تداخلی به شکل «حلقه‌های دایره‌ای» دیده می‌شوند؟
+                            </h4>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-7">
+                                چون عدسی کاملاً متقارن و کروی است، اگر به اندازه شعاع ثابتی مثل $r$ به هر طرف از مرکز دور شویم، ضخامت هوای زیر عدسی ($t$) دقیقاً یکسان است. به همین دلیل، تمام نقاطی که ضخامت هوای یکسانی دارند، روی یک <strong>دایره هم‌مرکز</strong> قرار می‌گیرند. در اپتیک به این حلقه‌ها <strong>«فریزهای هم‌ضخامت» (Equal-Thickness Fringes)</strong> می‌گویند.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                            <div class="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800">
+                                <div class="text-xs font-bold text-amber-300 mb-1">در نور تک‌فام (مثل لامپ زرد سدیم):</div>
+                                <p class="text-xs text-slate-300 leading-6">
+                                    حلقه‌های متناوب زرد روشن و سیاه تاریک دور یک لکه مرکزی تاریک تشکیل می‌شوند که قطرشان با رابطه $D_m = \sqrt{\frac{4m\lambda R}{n}}$ تغییر می‌کند.
+                                </p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800">
+                                <div class="text-xs font-bold text-purple-300 mb-1">در نور سفید (خورشید یا چراغ):</div>
+                                <p class="text-xs text-slate-300 leading-6">
+                                    چون هر رنگ طول موج $\lambda$ متفاوتی دارد، حلقه‌های هر رنگ در شعاع متفاوتی می‌افتند و حلقه‌های رنگین‌کمانی در اطراف مرکز سیاه پدیدار می‌شوند.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 svg-diagram-box p-4 rounded-2xl flex flex-col items-center">
+                        <div class="text-xs font-bold text-sky-300 mb-2 text-center">
+                            تصویر ۱: ارتباط هندسه ۳بعدی عدسی و تشکیل حلقه‌های هم‌ضخامت
+                        </div>
+                        <svg viewBox="0 0 420 340" class="w-full h-auto max-w-[400px]">
+                            <text x="210" y="20" fill="#cbd5e1" font-size="11" font-weight="bold" text-anchor="middle">الف) برش جانبی: لایه نازک هوا زیر عدسی</text>
+                            <g stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="3,3">
+                                <line x1="110" y1="30" x2="110" y2="112"/>
+                                <line x1="150" y1="30" x2="150" y2="122"/>
+                                <line x1="210" y1="30" x2="210" y2="130"/>
+                                <line x1="270" y1="30" x2="270" y2="122"/>
+                                <line x1="310" y1="30" x2="310" y2="112"/>
+                            </g>
+                            <path d="M 70 70 L 350 70 L 350 92 Q 210 168 70 92 Z" fill="rgba(56, 189, 248, 0.28)" stroke="#38bdf8" stroke-width="2"/>
+                            <text x="210" y="92" fill="#e0f2fe" font-size="11" font-weight="bold" text-anchor="middle">عدسی تخت-محدب (شعاع انحنا R)</text>
+                            <rect x="55" y="130" width="310" height="22" rx="3" fill="rgba(148, 163, 184, 0.25)" stroke="#94a3b8" stroke-width="1.8"/>
+                            <text x="210" y="145" fill="#cbd5e1" font-size="10" text-anchor="middle">تیغه شیشه‌ای تخت (Optical Flat)</text>
+                            <line x1="110" y1="113" x2="110" y2="130" stroke="#34d399" stroke-width="2"/>
+                            <line x1="310" y1="113" x2="310" y2="130" stroke="#34d399" stroke-width="2"/>
+                            <text x="90" y="124" fill="#34d399" font-size="10" font-weight="bold">t₂</text>
+                            <text x="326" y="124" fill="#34d399" font-size="10" font-weight="bold">t₂</text>
+                            <circle cx="210" cy="130" r="3.5" fill="#fb7185"/>
+                            <text x="210" y="166" fill="#fb7185" font-size="10" font-weight="bold" text-anchor="middle">نقطه تماس مرکزی (t = 0)</text>
+                            <g stroke="rgba(148, 163, 184, 0.35)" stroke-width="1" stroke-dasharray="4,4">
+                                <line x1="110" y1="152" x2="110" y2="255"/>
+                                <line x1="150" y1="152" x2="150" y2="255"/>
+                                <line x1="210" y1="168" x2="210" y2="255"/>
+                                <line x1="270" y1="152" x2="270" y2="255"/>
+                                <line x1="310" y1="152" x2="310" y2="255"/>
+                            </g>
+                            <text x="210" y="186" fill="#cbd5e1" font-size="11" font-weight="bold" text-anchor="middle">ب) نمای بالا در میکروسکوپ: حلقه‌های هم‌ضخامت</text>
+                            <circle cx="210" cy="260" r="72" fill="#090d16" stroke="#475569" stroke-width="1.5"/>
+                            <circle cx="210" cy="260" r="64" fill="none" stroke="#fbbf24" stroke-width="5" stroke-opacity="0.85"/>
+                            <circle cx="210" cy="260" r="50" fill="none" stroke="#fbbf24" stroke-width="6" stroke-opacity="0.9"/>
+                            <circle cx="210" cy="260" r="34" fill="none" stroke="#fbbf24" stroke-width="7.5" stroke-opacity="0.95"/>
+                            <circle cx="210" cy="260" r="10" fill="#050811"/>
+                            <line x1="210" y1="260" x2="260" y2="260" stroke="#38bdf8" stroke-width="2"/>
+                            <text x="235" y="254" fill="#38bdf8" font-size="10" font-weight="bold" text-anchor="middle">rₘ</text>
+                        </svg>
+                    </div>
+                </div>
+            </article>
+
+            <!-- SLIDE 2 -->
+            <article class="pres-slide glass-card rounded-3xl p-6 sm:p-8 border-t-4 border-t-purple-400 space-y-6" data-slide="1">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-400/40 text-purple-300 flex items-center justify-center font-black text-lg">۲</span>
+                        <div>
+                            <h3 class="text-lg sm:text-2xl font-extrabold text-purple-300">کالبدشکافی پرتوها: چرا مرکز حلقه‌ها همیشه تاریک است؟</h3>
+                            <p class="text-xs text-slate-400">داستان دو پرتو بازتابی $R_1$ و $R_2$ و راز پرش فاز $\pi$ رادیان (معادل $\frac{\lambda}{2}$)</p>
+                        </div>
+                    </div>
+                    <span class="text-xs px-3 py-1 rounded-full bg-purple-500/10 text-purple-300 border border-purple-400/30">اسلاید ۲ از ۸: فیزیک امواج و تغییر فاز</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-7 space-y-4 text-sm sm:text-base leading-8 text-slate-200 text-justify">
+                        <p>
+                            وقتی یک باریکه نور تک‌فام با طول موج $\lambda$ از بالا به مجموعه عدسی و شیشه می‌تابد، در محل لایه نازک هوا (به ضخامت $t$) به <strong>دو پرتو بازتابی هم‌فرکانس (همدوس)</strong> تقسیم می‌شود که به سمت چشم ما (درون میکروسکوپ) برمی‌گردند:
+                        </p>
+
+                        <div class="space-y-3">
+                            <div class="p-4 rounded-2xl bg-slate-900/90 border-r-4 border-r-sky-400">
+                                <div class="font-bold text-sky-300 text-sm mb-1">
+                                    ۱. پرتو بازتابی اول ($R_1$) — بازتاب از سقف لایه هوا (بدون تغییر فاز):
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-300 leading-7">
+                                    این پرتو در داخل شیشه عدسی ($n_{\text{glass}} \approx 1.52$) حرکت می‌کند و به مرز هوا ($n_{\text{air}} = 1.00$) می‌رسد. چون از محیط <strong>غلیظ به رقیق</strong> بازتاب می‌شود، هیچ وارونگی فازی پیدا نمی‌کند: $\Delta\phi_1 = 0$.
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-slate-900/90 border-r-4 border-r-amber-400">
+                                <div class="font-bold text-amber-300 text-sm mb-1">
+                                    ۲. پرتو بازتابی دوم ($R_2$) — رفت‌وبرگشت در هوا + پرش فاز $\pi$:
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-300 leading-7">
+                                    این پرتو وارد لایه هوا به ضخامت $t$ می‌شود، به سطح تیغه شیشه‌ای پایینی می‌خورد و برمی‌گردد. اولاً این پرتو مسافت رفت‌وبرگشت $2t$ (یا راه نوری $2nt$) را بیشتر طی کرده است. ثانیاً چون در برخورد به شیشه پایینی از محیط <strong>رقیق به غلیظ</strong> ($n=1 \to n=1.52$) بازتاب شده، دقیقاً به اندازه $\pi$ رادیان (نصف طول موج یا $\frac{\lambda}{2}$) وارونه می‌شود!
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="math-box p-4 rounded-2xl text-slate-100">
+                            $$\Delta_{\text{total}} = \underbrace{2 n t}_{\text{مسافت رفت‌وبرگشت در لایه}} + \underbrace{\frac{\lambda}{2}}_{\text{تغییر فاز بازتاب رقیق به غلیظ}}$$
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 svg-diagram-box p-4 rounded-2xl flex flex-col items-center">
+                        <div class="text-xs font-bold text-purple-300 mb-2 text-center">
+                            تصویر ۲: شکافته شدن پرتو و وارونگی فاز در مرز رقیق به غلیظ
+                        </div>
+                        <svg viewBox="0 0 420 350" class="w-full h-auto max-w-[400px]">
+                            <path d="M 30 30 L 390 30 L 390 105 Q 190 165 30 155 Z" fill="rgba(56, 189, 248, 0.2)" stroke="#38bdf8" stroke-width="2"/>
+                            <text x="310" y="60" fill="#7dd3fc" font-size="11" font-weight="bold" text-anchor="middle">عدسی شیشه‌ای (محیط غلیظ n₁ ≈ 1.52)</text>
+                            <text x="305" y="155" fill="#a7f3d0" font-size="11" font-weight="bold" text-anchor="middle">لایه نازک هوا یا مایع (محیط رقیق n)</text>
+                            <rect x="30" y="195" width="360" height="45" rx="4" fill="rgba(148, 163, 184, 0.25)" stroke="#94a3b8" stroke-width="2"/>
+                            <text x="210" y="222" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">تیغه شیشه‌ای تخت (محیط غلیظ n₂ ≈ 1.52)</text>
+                            <line x1="95" y1="15" x2="145" y2="142" stroke="#f8fafc" stroke-width="3"/>
+                            <polygon points="145,142 136,132 146,129" fill="#f8fafc"/>
+                            <text x="82" y="55" fill="#f8fafc" font-size="11" font-weight="bold">پرتو تابشی I₀</text>
+                            <line x1="145" y1="142" x2="195" y2="15" stroke="#38bdf8" stroke-width="2.5"/>
+                            <circle cx="145" cy="142" r="4.5" fill="#38bdf8"/>
+                            <text x="188" y="38" fill="#38bdf8" font-size="11" font-weight="bold">R₁ (Δφ = 0)</text>
+                            <line x1="145" y1="142" x2="170" y2="195" stroke="#fbbf24" stroke-width="2.5"/>
+                            <line x1="170" y1="195" x2="240" y2="15" stroke="#fbbf24" stroke-width="2.5"/>
+                            <circle cx="170" cy="195" r="5" fill="#fb7185"/>
+                            <text x="260" y="38" fill="#fbbf24" font-size="11" font-weight="bold">R₂ (Δφ = π = λ/2)</text>
+                            <line x1="115" y1="144" x2="115" y2="195" stroke="#34d399" stroke-width="2"/>
+                            <text x="82" y="174" fill="#34d399" font-size="12" font-weight="bold">ضخامت t</text>
+                            <rect x="25" y="255" width="370" height="82" rx="10" fill="#090d16" stroke="#334155"/>
+                            <text x="210" y="274" fill="#cbd5e1" font-size="11" font-weight="bold" text-anchor="middle">مقایسه فاز دو موج در نقطه تماس مرکزی (t = 0):</text>
+                            <path d="M 50 302 Q 70 280 90 302 T 130 302 T 170 302" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+                            <text x="195" y="305" fill="#38bdf8" font-size="10">موج R₁</text>
+                            <path d="M 50 315 Q 70 337 90 315 T 130 315 T 170 315" fill="none" stroke="#fbbf24" stroke-width="2.2"/>
+                            <text x="195" y="322" fill="#fbbf24" font-size="10">موج R₂ (وارونه)</text>
+                            <line x1="275" y1="310" x2="365" y2="310" stroke="#fb7185" stroke-width="2.5"/>
+                            <text x="320" y="298" fill="#fb7185" font-size="11" font-weight="bold" text-anchor="middle">برآیند = تاریکی مطلق</text>
+                        </svg>
+                    </div>
+                </div>
+            </article>
+
+            <!-- SLIDE 3 -->
+            <article class="pres-slide glass-card rounded-3xl p-6 sm:p-8 border-t-4 border-t-amber-400 space-y-6" data-slide="2">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center font-black text-lg">۳</span>
+                        <div>
+                            <h3 class="text-lg sm:text-2xl font-extrabold text-amber-300">اثبات ریاضی فرمول حلقه‌های نیوتون (فقط با قضیه فیثاغورس!)</h3>
+                            <p class="text-xs text-slate-400">چطور از هندسه دایره به فرمول مشهور قطر حلقه‌ها $D_m^2 = \frac{4m\lambda R}{n}$ می‌رسیم؟</p>
+                        </div>
+                    </div>
+                    <span class="text-xs px-3 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-400/30">اسلاید ۳ از ۸: اثبات گام‌به‌گام فرمول‌ها</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-7 space-y-4 text-sm leading-8 text-slate-200 text-justify">
+                        <div class="bg-slate-900/90 p-4 rounded-2xl border border-slate-800 space-y-2">
+                            <h4 class="font-bold text-sky-300 text-sm">گام اول: قضیه فیثاغورس در مثلث قائم‌الزاویه $\triangle OAB$</h4>
+                            <div class="math-box p-3 rounded-xl">
+                                $$R^2 = r^2 + (R - t)^2 = r^2 + R^2 - 2Rt + t^2 \implies r^2 = 2Rt - t^2 \approx 2Rt \implies \boxed{t(r) \approx \frac{r^2}{2R}}$$
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-900/90 p-4 rounded-2xl border border-slate-800 space-y-2">
+                            <h4 class="font-bold text-amber-300 text-sm">گام دوم و سوم: شرط حلقه‌های تاریک و تبدیل شعاع ($r_m$) به قطر ($D_m = 2r_m$)</h4>
+                            <div class="math-box p-3 rounded-xl text-amber-300">
+                                $$2n\left(\frac{r_m^2}{2R}\right) = m\lambda \implies r_m^2 = \frac{m\lambda R}{n} \implies \boxed{D_m^2 = \frac{4 m \lambda R}{n}}$$
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 svg-diagram-box p-4 rounded-2xl flex flex-col items-center">
+                        <div class="text-xs font-bold text-amber-300 mb-2 text-center">
+                            تصویر ۳: مثلث قائم‌الزاویه فیثاغورس در هندسه عدسی کروی
+                        </div>
+                        <svg viewBox="0 0 420 380" class="w-full h-auto max-w-[400px]">
+                            <circle cx="210" cy="145" r="165" fill="none" stroke="rgba(148, 163, 184, 0.25)" stroke-width="1.5" stroke-dasharray="6,6"/>
+                            <path d="M 67 228 Q 210 385 353 228 L 67 228 Z" fill="rgba(56, 189, 248, 0.22)" stroke="#38bdf8" stroke-width="2.5"/>
+                            <rect x="45" y="310" width="330" height="20" rx="3" fill="rgba(148, 163, 184, 0.28)" stroke="#94a3b8" stroke-width="2"/>
+                            <circle cx="210" cy="45" r="5" fill="#c084fc"/>
+                            <text x="210" y="30" fill="#c084fc" font-size="12" font-weight="bold" text-anchor="middle">مرکز انحنای عدسی (O)</text>
+                            <line x1="210" y1="45" x2="210" y2="310" stroke="#c084fc" stroke-width="2"/>
+                            <line x1="210" y1="45" x2="325" y2="255" stroke="#fbbf24" stroke-width="2.5"/>
+                            <line x1="210" y1="255" x2="325" y2="255" stroke="#38bdf8" stroke-width="2.5"/>
+                            <line x1="325" y1="255" x2="325" y2="310" stroke="#34d399" stroke-width="3"/>
+                            <text x="285" y="145" fill="#fbbf24" font-size="13" font-weight="bold">وتر = R</text>
+                            <text x="165" y="155" fill="#c084fc" font-size="13" font-weight="bold">R − t</text>
+                            <text x="268" y="247" fill="#38bdf8" font-size="13" font-weight="bold">شعاع حلقه (r)</text>
+                            <text x="355" y="287" fill="#34d399" font-size="13" font-weight="bold">ضخامت t</text>
+                        </svg>
+                    </div>
+                </div>
+            </article>
+
+            <!-- SLIDE 4 -->
+            <article class="pres-slide glass-card rounded-3xl p-6 sm:p-8 border-t-4 border-t-emerald-400 space-y-6" data-slide="3">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center font-black text-lg">۴</span>
+                        <div>
+                            <h3 class="text-lg sm:text-2xl font-extrabold text-emerald-300">آشنایی تصویری با دستگاه و وسایل آزمایش در آزمایشگاه</h3>
+                            <p class="text-xs text-slate-400">چطور نور را دقیقاً عمود بر عدسی بتابانیم و هم‌زمان از بالا با میکروسکوپ به آن نگاه کنیم؟</p>
+                        </div>
+                    </div>
+                    <span class="text-xs px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-400/30">اسلاید ۴ از ۸: تجهیزات و چیدمان آزمایشگاهی</span>
+                </div>
+
+                <div class="svg-diagram-box p-4 sm:p-6 rounded-2xl">
+                    <svg viewBox="0 0 820 310" class="w-full h-auto">
+                        <rect x="20" y="280" width="780" height="16" rx="4" fill="#1e293b" stroke="#475569"/>
+                        <rect x="45" y="115" width="75" height="165" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+                        <circle cx="82" cy="175" r="18" fill="rgba(251, 191, 36, 0.25)" stroke="#fbbf24" stroke-width="2"/>
+                        <text x="82" y="102" fill="#fbbf24" font-size="12" font-weight="bold" text-anchor="middle">۱. لامپ بخار سدیم (S)</text>
+                        <ellipse cx="215" cy="175" rx="9" ry="48" fill="rgba(56, 189, 248, 0.25)" stroke="#38bdf8" stroke-width="2"/>
+                        <text x="215" y="108" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">۲. عدسی موازی‌ساز (L₁)</text>
+                        <line x1="405" y1="120" x2="515" y2="230" stroke="#c084fc" stroke-width="6"/>
+                        <text x="585" y="170" fill="#c084fc" font-size="12" font-weight="bold">۳. تیغه نیمه‌بازتابنده ۴۵ درجه (G)</text>
+                        <rect x="385" y="262" width="150" height="16" rx="2" fill="rgba(148, 163, 184, 0.35)" stroke="#cbd5e1" stroke-width="1.5"/>
+                        <path d="M 395 242 L 525 242 Q 460 282 395 242 Z" fill="rgba(56, 189, 248, 0.35)" stroke="#38bdf8" stroke-width="2"/>
+                        <rect x="425" y="28" width="70" height="64" rx="5" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+                        <text x="635" y="48" fill="#34d399" font-size="12" font-weight="bold">۵. میکروسکوپ متحرک (M)</text>
+                    </svg>
+                </div>
+            </article>
+
+            <!-- SLIDE 5 -->
+            <article class="pres-slide glass-card rounded-3xl p-6 sm:p-8 border-t-4 border-t-rose-400 space-y-6" data-slide="4">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-300 flex items-center justify-center font-black text-lg">۵</span>
+                        <div>
+                            <h3 class="text-lg sm:text-2xl font-extrabold text-rose-300">روش انجام گام‌به‌گام آزمایش و ترفند حذف خطای لقی پیچ</h3>
+                            <p class="text-xs text-slate-400">چطور در آزمایشگاه واقعی داده‌برداری کنیم تا خطای اندازه‌گیری ما نزدیک به صفر شود؟</p>
+                        </div>
+                    </div>
+                    <span class="text-xs px-3 py-1 rounded-full bg-rose-500/10 text-rose-300 border border-rose-400/30">اسلاید ۵ از ۸: دستورکار عملی آزمایشگاه</span>
+                </div>
+                <p class="text-sm leading-8 text-slate-200">
+                    پیچ میکرومتر را همیشه در یک جهت واحد (مثلاً از چپ به راست) بچرخانید تا خطای خلاصی دنده پیچ (Backlash Error) حذف شود و برای هر حلقه تاریک $m$، موقعیت چپ $X_L$ و راست $X_R$ را ثبت کنید تا قطر $D_m = |X_R - X_L|$ به دست آید.
+                </p>
+            </article>
+
+            <!-- SLIDE 6 -->
+            <article class="pres-slide glass-card rounded-3xl p-6 sm:p-8 border-t-4 border-t-cyan-400 space-y-6" data-slide="5">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 flex items-center justify-center font-black text-lg">۶</span>
+                        <div>
+                            <h3 class="text-lg sm:text-2xl font-extrabold text-cyan-300">راز فرمول تفاضلی ($D_{m+p}^2 - D_m^2$): چطور اثر گرد و غبار را صفر کنیم؟</h3>
+                        </div>
+                    </div>
+                    <span class="text-xs px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-400/30">اسلاید ۶ از ۸: حذف خطای سیستماتیک</span>
+                </div>
+                <div class="math-box p-4 rounded-2xl text-emerald-300">
+                    $$D_{m+p}^2 - D_m^2 = \left(\frac{4(m+p)\lambda R}{n} - 8Rt_0\right) - \left(\frac{4m\lambda R}{n} - 8Rt_0\right) = \frac{4 p \lambda R}{n}$$
+                    $$\implies \boxed{\lambda = \frac{n \left(D_{m+p}^2 - D_m^2\right)}{4 p R}} \quad , \quad \boxed{R = \frac{n \left(D_{m+p}^2 - D_m^2\right)}{4 p \lambda}}$$
+                </div>
+            </article>
+
+            <!-- SLIDE 7 -->
+            <article class="pres-slide glass-card rounded-3xl p-6 sm:p-8 border-t-4 border-t-indigo-400 space-y-6" data-slide="6">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 flex items-center justify-center font-black text-lg">۷</span>
+                        <div>
+                            <h3 class="text-lg sm:text-2xl font-extrabold text-indigo-300">اندازه‌گیری ضریب شکست مایعات ($n$)، نور عبوری و نور سفید</h3>
+                        </div>
+                    </div>
+                    <span class="text-xs px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-400/30">اسلاید ۷ از ۸: مایعات و مدهای نوری</span>
+                </div>
+                <div class="math-box p-4 rounded-2xl text-cyan-300">
+                    $$n = \frac{\left(D_{m+p}^2 - D_m^2\right)_{\text{air}}}{\left(D_{m+p}^2 - D_m^2\right)_{\text{liquid}}} = \frac{S_{\text{air}}}{S_{\text{liquid}}}$$
+                </div>
+            </article>
+
+            <!-- SLIDE 8 -->
+            <article class="pres-slide glass-card rounded-3xl p-6 sm:p-8 border-t-4 border-t-emerald-400 space-y-6" data-slide="7">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center font-black text-lg">۸</span>
+                        <div>
+                            <h3 class="text-lg sm:text-2xl font-extrabold text-emerald-300">کاربردهای صنعتی (تست کیفیت عدسی‌ها) و جمع‌بندی</h3>
+                        </div>
+                    </div>
+                    <span class="text-xs px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-400/30">اسلاید ۸ از ۸: مهندسی اپتیک و جمع‌بندی</span>
+                </div>
+                <p class="text-sm leading-8 text-slate-200">
+                    از تقارن دایره‌ای حلقه‌های نیوتون برای کنترل کیفیت تراش عدسی‌ها و تشخیص آستیگماتیسم (حلقه‌های بیضی) یا برآمدگی‌های موضعی سطح شیشه تا دقت کسری از طول موج نور استفاده می‌شود.
+                </p>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-10 border-t border-slate-800/80 bg-slate-950/60 py-4 px-6 text-center text-xs text-slate-500">
+        <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span>شبیه‌ساز آزمایشگاه اپتیک موجی — آزمایش حلقه‌های نیوتون </span>
+            <span>ساخته شده توسط امیرمحمد یوسفوند 🏎❤️</span>
+        </div>
+    </footer>
+
+    <!-- ======================================================================= -->
+    <!-- JAVASCRIPT ENGINE: PHYSICS SIMULATION, FULLSCREEN & LATEX CALCULATIONS  -->
+    <!-- ======================================================================= -->
+    <script>
+        /***********************************************************************
+         * 1. GLOBAL SIMULATION STATE
+         ***********************************************************************/
+        const state = {
+            // Optical parameters
+            wavelengthNm: 589.3,         // Default: Sodium D-line (589.3 nm)
+            isWhiteLight: false,         // Polychromatic mode flag
+            sourceName: 'لامپ بخار سدیم (خط D)',
+            radiusM: 1.00,               // Radius of curvature R in meters (1.00 m = 1000 mm)
+            refractiveIndex: 1.000,      // Refractive index of medium (1.000 = Air)
+            mediumName: 'فیلم نازک هوا (Air)',
+            mode: 'reflected',           // 'reflected' or 'transmitted'
+            gapT0Nm: 0,                  // Central contact imperfection gap t0 in nm
+
+            // Traveling Microscope state
+            micrometerXmm: 0.000,        // Crosshair position in mm (-4.0 to +4.0 mm)
+            eyepieceZoom: 1.0,           // 1.0 => +/- 4.0 mm field of view radius
+            isFullscreenEyepiece: false, // Fullscreen Eyepiece Modal open flag
+
+            // Live Wave Animation Phase
+            waveAnimPhase: 0.0,
+
+            // Lab Data Logger (Orders m = 1..8)
+            labData: {
+                1: { xR: null, xL: null },
+                2: { xR: null, xL: null },
+                3: { xR: null, xL: null },
+                4: { xR: null, xL: null },
+                5: { xR: null, xL: null },
+                6: { xR: null, xL: null },
+                7: { xR: null, xL: null },
+                8: { xR: null, xL: null }
+            },
+
+            // Presentation state
+            activeTab: 'simulator',
+            presViewMode: 'slides',      // 'slides' or 'article'
+            currentSlide: 0,
+            totalSlides: 8
+        };
+
+        // White Light spectral sampling wavelengths (nm)
+        const whiteSpectrumSamples = [
+            { wl: 420, r: 110, g: 0,   b: 255, w: 0.6 },
+            { wl: 460, r: 0,   g: 80,  b: 255, w: 0.9 },
+            { wl: 500, r: 0,   g: 230, b: 180, w: 1.0 },
+            { wl: 545, r: 90,  g: 255, b: 0,   w: 1.1 },
+            { wl: 585, r: 255, g: 210, b: 0,   w: 1.1 },
+            { wl: 625, r: 255, g: 80,  b: 0,   w: 1.0 },
+            { wl: 665, r: 255, g: 0,   b: 0,   w: 0.7 }
+        ];
+
+        /***********************************************************************
+         * 2. PHYSICAL COLOR & INTERFERENCE EQUATIONS
+         ***********************************************************************/
+        function wavelengthToRGB(wavelength) {
+            let R = 0, G = 0, B = 0, factor = 1;
+            if (wavelength >= 380 && wavelength < 440) {
+                R = -(wavelength - 440) / (440 - 380);
+                G = 0.0;
+                B = 1.0;
+            } else if (wavelength >= 440 && wavelength < 490) {
+                R = 0.0;
+                G = (wavelength - 440) / (490 - 440);
+                B = 1.0;
+            } else if (wavelength >= 490 && wavelength < 510) {
+                R = 0.0;
+                G = 1.0;
+                B = -(wavelength - 510) / (510 - 490);
+            } else if (wavelength >= 510 && wavelength < 580) {
+                R = (wavelength - 510) / (580 - 510);
+                G = 1.0;
+                B = 0.0;
+            } else if (wavelength >= 580 && wavelength < 645) {
+                R = 1.0;
+                G = -(wavelength - 645) / (645 - 580);
+                B = 0.0;
+            } else if (wavelength >= 645 && wavelength <= 750) {
+                R = 1.0;
+                G = 0.0;
+                B = 0.0;
+            }
+
+            if (wavelength >= 380 && wavelength < 420) {
+                factor = 0.3 + 0.7 * (wavelength - 380) / (420 - 380);
+            } else if (wavelength >= 420 && wavelength <= 700) {
+                factor = 1.0;
+            } else if (wavelength > 700 && wavelength <= 750) {
+                factor = 0.3 + 0.7 * (750 - wavelength) / (750 - 700);
+            }
+
+            const gamma = 0.8;
+            return {
+                r: Math.round(255 * Math.pow(R * factor, gamma)),
+                g: Math.round(255 * Math.pow(G * factor, gamma)),
+                b: Math.round(255 * Math.pow(B * factor, gamma))
+            };
+        }
+
+        function getFilmThicknessNm(r_mm) {
+            const R_mm = state.radiusM * 1000.0;
+            const sagitta_mm = R_mm - Math.sqrt(Math.max(0.0, R_mm * R_mm - r_mm * r_mm));
+            const sagitta_nm = sagitta_mm * 1e6;
+            return state.gapT0Nm + sagitta_nm;
+        }
+
+        function getInterferenceIntensity(t_nm, lambda_nm) {
+            const phase = (2.0 * Math.PI * state.refractiveIndex * t_nm) / lambda_nm;
+            const sinSq = Math.pow(Math.sin(phase), 2);
+            if (state.mode === 'reflected') {
+                return sinSq;
+            } else {
+                const contrast = 0.78;
+                return 1.0 - contrast * sinSq;
+            }
+        }
+
+        function getRadialColorAndIntensity(r_mm) {
+            const t_nm = getFilmThicknessNm(r_mm);
+
+            if (!state.isWhiteLight) {
+                const intensity = getInterferenceIntensity(t_nm, state.wavelengthNm);
+                const baseRGB = wavelengthToRGB(state.wavelengthNm);
+                return {
+                    r: Math.round(baseRGB.r * intensity),
+                    g: Math.round(baseRGB.g * intensity),
+                    b: Math.round(baseRGB.b * intensity),
+                    intensity: intensity,
+                    t_nm: t_nm
+                };
+            } else {
+                const opd_nm = 2.0 * state.refractiveIndex * t_nm;
+                const coherenceDecay = Math.exp(-Math.pow(opd_nm / 3200.0, 2));
+
+                let sumR = 0, sumG = 0, sumB = 0, weightSum = 0, avgI = 0;
+                for (let i = 0; i < whiteSpectrumSamples.length; i++) {
+                    const s = whiteSpectrumSamples[i];
+                    const rawI = getInterferenceIntensity(t_nm, s.wl);
+                    const effectiveI = 0.5 + (rawI - 0.5) * coherenceDecay;
+                    sumR += s.r * effectiveI * s.w;
+                    sumG += s.g * effectiveI * s.w;
+                    sumB += s.b * effectiveI * s.w;
+                    avgI += effectiveI * s.w;
+                    weightSum += s.w;
+                }
+
+                return {
+                    r: Math.min(255, Math.round(sumR / weightSum)),
+                    g: Math.min(255, Math.round(sumG / weightSum)),
+                    b: Math.min(255, Math.round(sumB / weightSum)),
+                    intensity: avgI / weightSum,
+                    t_nm: t_nm
+                };
+            }
+        }
+
+        // Re-typeset MathJax dynamically
+        function triggerMathJaxTypeset(elements = null) {
+            if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+                if (elements) {
+                    window.MathJax.typesetPromise(elements).catch((err) => console.warn('MathJax warning:', err));
+                } else {
+                    window.MathJax.typesetPromise().catch((err) => console.warn('MathJax warning:', err));
+                }
+            }
+        }
+
+        /***********************************************************************
+         * 3. FULLSCREEN EYEPIECE MODAL CONTROLLER
+         ***********************************************************************/
+        function openEyepieceFullscreen() {
+            state.isFullscreenEyepiece = true;
+            const modal = document.getElementById('eyepieceFullscreenModal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+
+            // Try native browser fullscreen if permitted
+            if (modal.requestFullscreen) {
+                modal.requestFullscreen().catch(() => {});
+            }
+
+            syncRingOrderSelects(document.getElementById('recordRingOrderSelect').value);
+            renderAllCanvases();
+            triggerMathJaxTypeset([modal]);
+        }
+
+        function closeEyepieceFullscreen() {
+            state.isFullscreenEyepiece = false;
+            const modal = document.getElementById('eyepieceFullscreenModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+
+            if (document.fullscreenElement && document.exitFullscreen) {
+                document.exitFullscreen().catch(() => {});
+            }
+            renderAllCanvases();
+        }
+
+        function syncRingOrderSelects(val) {
+            const s1 = document.getElementById('recordRingOrderSelect');
+            const s2 = document.getElementById('fsRecordRingOrderSelect');
+            const s3 = document.getElementById('quickRingSelect');
+            if (s1) s1.value = val;
+            if (s2) s2.value = val;
+            if (s3 && parseInt(val, 10) <= 10) s3.value = val;
+            updateFullscreenRingStatusBox();
+        }
+
+        function snapFullscreenRing(side) {
+            const m = parseInt(document.getElementById('fsRecordRingOrderSelect').value, 10);
+            const r_mm = getExactDarkRingRadiusMm(m);
+            state.micrometerXmm = side === 'right' ? r_mm : -r_mm;
+            document.getElementById('sliderMicrometerX').value = state.micrometerXmm;
+            document.getElementById('fsSliderMicrometerX').value = state.micrometerXmm;
+            renderAllCanvases();
+            showToast(`تار عنکبوتی روی لبه ${side === 'right' ? 'راست' : 'چپ'} حلقه m=${m} قرار گرفت.`);
+        }
+
+        function updateFullscreenRingStatusBox() {
+            const m = parseInt(document.getElementById('fsRecordRingOrderSelect').value || '1', 10);
+            const row = state.labData[m];
+            const xrEl = document.getElementById('fsCurrentRingXR');
+            const xlEl = document.getElementById('fsCurrentRingXL');
+            const dmEl = document.getElementById('fsCurrentRingDm');
+
+            if (xrEl && xlEl && dmEl && row) {
+                xrEl.textContent = row.xR !== null ? `${row.xR >= 0 ? '+' : ''}${row.xR.toFixed(3)} mm` : '--';
+                xlEl.textContent = row.xL !== null ? `${row.xL >= 0 ? '+' : ''}${row.xL.toFixed(3)} mm` : '--';
+                if (row.xR !== null && row.xL !== null) {
+                    dmEl.textContent = `${Math.abs(row.xR - row.xL).toFixed(3)} mm`;
+                } else {
+                    dmEl.textContent = '--';
+                }
+            }
+
+            // Count how many rings have both X_R and X_L
+            let count = 0;
+            for (let k = 1; k <= 8; k++) {
+                if (state.labData[k].xR !== null && state.labData[k].xL !== null) count++;
+            }
+            const badge = document.getElementById('fsRecordedCountBadge');
+            if (badge) {
+                badge.textContent = `${count} از ۸ حلقه ثبت شده`;
+            }
+        }
+
+        /***********************************************************************
+         * 4. CANVAS RENDERERS (MAIN + FULLSCREEN EYEPIECE & VERNIER)
+         ***********************************************************************/
+        function renderAllCanvases() {
+            updateTopStatusCards();
+            drawEyepieceOnCanvas(document.getElementById('ringsCanvas'), document.getElementById('eyepieceHUD'));
+            drawVernierOnCanvas(document.getElementById('vernierCanvas'));
+
+            if (state.isFullscreenEyepiece) {
+                drawEyepieceOnCanvas(document.getElementById('fsRingsCanvas'), document.getElementById('fsEyepieceHUD'));
+                drawVernierOnCanvas(document.getElementById('fsVernierCanvas'));
+                updateFullscreenRingStatusBox();
+            }
+
+            renderIntensityProfileCanvas();
+            renderApparatusSchematic();
+        }
+
+        function updateTopStatusCards() {
+            const dot = document.getElementById('wavelengthColorDot');
+            const statLambda = document.getElementById('statLambda');
+            const statSourceName = document.getElementById('statSourceName');
+
+            if (state.isWhiteLight) {
+                dot.style.background = 'linear-gradient(135deg, #ff0055, #ffdd00, #00d4ff)';
+                statLambda.textContent = '400 - 700 nm';
+                statSourceName.textContent = 'چشمه نور سفید (طیف پیوسته)';
+            } else {
+                const rgb = wavelengthToRGB(state.wavelengthNm);
+                dot.style.background = `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`;
+                statLambda.textContent = `${state.wavelengthNm.toFixed(1)} nm`;
+                statSourceName.textContent = state.sourceName;
+            }
+
+            document.getElementById('statRadius').textContent = `${state.radiusM.toFixed(2)} m (${Math.round(state.radiusM * 1000)} mm)`;
+            document.getElementById('statRefractive').textContent = `n = ${state.refractiveIndex.toFixed(3)}`;
+            document.getElementById('statMediumName').textContent = state.mediumName;
+
+            const xSign = state.micrometerXmm >= 0 ? '+' : '';
+            const formattedX = `${xSign}${state.micrometerXmm.toFixed(3)} mm`;
+            document.getElementById('statMicrometerX').textContent = formattedX;
+            document.getElementById('labelMicrometerX').textContent = formattedX;
+
+            const fsLabel = document.getElementById('fsLabelMicrometerX');
+            if (fsLabel) fsLabel.textContent = formattedX;
+
+            const sMain = document.getElementById('sliderMicrometerX');
+            const sFs = document.getElementById('fsSliderMicrometerX');
+            if (sMain) sMain.value = state.micrometerXmm;
+            if (sFs) sFs.value = state.micrometerXmm;
+
+            const r_mm = Math.abs(state.micrometerXmm);
+            const t_nm = getFilmThicknessNm(r_mm);
+            document.getElementById('statThicknessAtX').textContent = `t(r) = ${t_nm.toFixed(1)} nm`;
+
+            const effLambda = state.isWhiteLight ? 550.0 : state.wavelengthNm;
+            const opd_nm = 2 * state.refractiveIndex * t_nm + (state.mode === 'reflected' ? effLambda / 2 : 0);
+            const orderM = (2 * state.refractiveIndex * t_nm) / effLambda;
+            document.getElementById('statOPD').textContent = `Δ = ${opd_nm.toFixed(1)} nm`;
+            document.getElementById('statOrderM').textContent = `m = ${orderM.toFixed(2)} (${state.mode === 'reflected' ? 'بازتابی' : 'عبوری'})`;
+
+            const theoSlope = (4.0 * (state.radiusM * 1000.0) * (effLambda * 1e-6)) / state.refractiveIndex;
+            document.getElementById('statTheoreticalSlope').textContent = `${theoSlope.toFixed(4)} mm²`;
+        }
+
+        // Reusable Eyepiece Renderer for both normal and fullscreen canvases
+        function drawEyepieceOnCanvas(canvas, hudElement) {
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+            const cx = w / 2;
+            const cy = h / 2;
+
+            const maxFovMm = 4.0 / state.eyepieceZoom;
+            const mmPerPixel = (maxFovMm * 2.0) / w;
+
+            const maxPixelRadius = Math.ceil(Math.sqrt(cx * cx + cy * cy)) + 2;
+            const lutR = new Uint8ClampedArray(maxPixelRadius);
+            const lutG = new Uint8ClampedArray(maxPixelRadius);
+            const lutB = new Uint8ClampedArray(maxPixelRadius);
+
+            for (let p = 0; p < maxPixelRadius; p++) {
+                const r_mm = p * mmPerPixel;
+                const col = getRadialColorAndIntensity(r_mm);
+                lutR[p] = col.r;
+                lutG[p] = col.g;
+                lutB[p] = col.b;
+            }
+
+            const imgData = ctx.createImageData(w, h);
+            const data = imgData.data;
+
+            for (let py = 0; py < h; py++) {
+                const dy = py - cy;
+                const dy2 = dy * dy;
+                const rowOffset = py * w * 4;
+                for (let px = 0; px < w; px++) {
+                    const dx = px - cx;
+                    const dist = Math.sqrt(dx * dx + dy2);
+                    const idx0 = Math.floor(dist);
+                    const frac = dist - idx0;
+                    const idx1 = Math.min(maxPixelRadius - 1, idx0 + 1);
+
+                    const pIdx = rowOffset + px * 4;
+                    data[pIdx]     = lutR[idx0] + frac * (lutR[idx1] - lutR[idx0]);
+                    data[pIdx + 1] = lutG[idx0] + frac * (lutG[idx1] - lutG[idx0]);
+                    data[pIdx + 2] = lutB[idx0] + frac * (lutB[idx1] - lutB[idx0]);
+                    data[pIdx + 3] = 255;
+                }
+            }
+            ctx.putImageData(imgData, 0, 0);
+
+            // Reference millimeter scale ticks across center
+            ctx.save();
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+            ctx.fillStyle = 'rgba(226, 232, 240, 0.65)';
+            ctx.font = '10px monospace';
+            ctx.textAlign = 'center';
+
+            ctx.beginPath();
+            ctx.moveTo(0, cy);
+            ctx.lineTo(w, cy);
+            ctx.stroke();
+
+            for (let x_mm = -4.0; x_mm <= 4.0; x_mm += 0.5) {
+                const px = cx + (x_mm / mmPerPixel);
+                if (px < 15 || px > w - 15) continue;
+                const isMajor = Math.abs(x_mm % 1.0) < 0.01;
+                const tickH = isMajor ? 8 : 4;
+                ctx.beginPath();
+                ctx.moveTo(px, cy - tickH);
+                ctx.lineTo(px, cy + tickH);
+                ctx.stroke();
+                if (isMajor && Math.abs(x_mm) > 0.01) {
+                    ctx.fillText(`${x_mm > 0 ? '+' : ''}${x_mm.toFixed(0)}`, px, cy + 19);
+                }
+            }
+
+            const crosshairPx = cx + (state.micrometerXmm / mmPerPixel);
+
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.95)';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.moveTo(crosshairPx, 0);
+            ctx.lineTo(crosshairPx, h);
+            ctx.stroke();
+
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.9)';
+            ctx.lineWidth = 1.3;
+            const fidSize = 15;
+            ctx.beginPath();
+            ctx.moveTo(crosshairPx - fidSize, cy - fidSize);
+            ctx.lineTo(crosshairPx + fidSize, cy + fidSize);
+            ctx.moveTo(crosshairPx - fidSize, cy + fidSize);
+            ctx.lineTo(crosshairPx + fidSize, cy - fidSize);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(crosshairPx, cy, 6, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.restore();
+
+            if (hudElement) {
+                const currentSample = getRadialColorAndIntensity(Math.abs(state.micrometerXmm));
+                const sign = state.micrometerXmm >= 0 ? '+' : '';
+                hudElement.textContent =
+                    `X = ${sign}${state.micrometerXmm.toFixed(3)} mm | I = ${(currentSample.intensity * 100).toFixed(1)}%`;
+            }
+        }
+
+        // Reusable Vernier Scale Renderer for both normal and fullscreen canvases
+        function drawVernierOnCanvas(canvas) {
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+            const midY = Math.floor(h * 0.5);
+
+            ctx.clearRect(0, 0, w, h);
+
+            ctx.fillStyle = '#090f1d';
+            ctx.fillRect(0, 0, w, h);
+
+            const xVal = state.micrometerXmm;
+            const centerPx = w / 2;
+            const pxPerMm = w / 9.2;
+
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(0, 0, w, midY);
+            ctx.strokeStyle = '#475569';
+            ctx.beginPath();
+            ctx.moveTo(0, midY);
+            ctx.lineTo(w, midY);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = '10px monospace';
+            ctx.textAlign = 'center';
+
+            for (let mm = -4; mm <= 4; mm += 0.1) {
+                const mmRound = Math.round(mm * 10) / 10;
+                const px = centerPx + mmRound * pxPerMm;
+                if (px < 5 || px > w - 5) continue;
+
+                const isWhole = Math.abs(mmRound % 1) < 0.001;
+                const isHalf = Math.abs(Math.abs(mmRound % 1) - 0.5) < 0.001;
+                const tickLen = isWhole ? 16 : (isHalf ? 11 : 6);
+
+                ctx.beginPath();
+                ctx.moveTo(px, midY);
+                ctx.lineTo(px, midY - tickLen);
+                ctx.stroke();
+
+                if (isWhole) {
+                    ctx.fillText(`${mmRound >= 0 ? '+' : ''}${mmRound.toFixed(0)}`, px, 15);
+                }
+            }
+
+            const vernierZeroPx = centerPx + xVal * pxPerMm;
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(0, midY + 1, w, h - midY - 1);
+
+            ctx.strokeStyle = '#38bdf8';
+            ctx.fillStyle = '#38bdf8';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(vernierZeroPx, midY + 1);
+            ctx.lineTo(vernierZeroPx, midY + 22);
+            ctx.stroke();
+
+            for (let v = 1; v <= 10; v++) {
+                const vPx = vernierZeroPx + v * 0.09 * pxPerMm;
+                ctx.beginPath();
+                ctx.moveTo(vPx, midY + 1);
+                ctx.lineTo(vPx, midY + 12);
+                ctx.stroke();
+            }
+
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
+            ctx.fillRect(8, h - 30, 128, 24);
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+            ctx.strokeRect(8, h - 30, 128, 24);
+
+            ctx.fillStyle = '#34d399';
+            ctx.font = 'bold 11px monospace';
+            ctx.textAlign = 'left';
+            ctx.fillText(`X = ${xVal >= 0 ? '+' : ''}${xVal.toFixed(3)} mm`, 14, h - 14);
+        }
+
+        // Render Dual Oscilloscope
+        function renderIntensityProfileCanvas() {
+            const canvas = document.getElementById('intensityGraphCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+
+            ctx.clearRect(0, 0, w, h);
+            const splitX = Math.floor(w * 0.38);
+
+            ctx.fillStyle = '#070b14';
+            ctx.fillRect(0, 0, splitX, h);
+
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(splitX, 0);
+            ctx.lineTo(splitX, h);
+            ctx.stroke();
+
+            const r_mm = Math.abs(state.micrometerXmm);
+            const t_nm = getFilmThicknessNm(r_mm);
+            const effLambda = state.isWhiteLight ? 550.0 : state.wavelengthNm;
+            const deltaPhi = (4.0 * Math.PI * state.refractiveIndex * t_nm) / effLambda + (state.mode === 'reflected' ? Math.PI : 0.0);
+
+            const waveCy = h * 0.56;
+            const waveAmp = 26;
+            const waveLeft = 14;
+            const waveRight = splitX - 14;
+            const waveWidth = waveRight - waveLeft;
+
+            ctx.strokeStyle = 'rgba(71, 85, 105, 0.4)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(waveLeft, waveCy);
+            ctx.lineTo(waveRight, waveCy);
+            ctx.stroke();
+
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = 'bold 11px Vazirmatn, sans-serif';
+            ctx.textAlign = 'right';
+            ctx.fillText('برهم‌نهی زنده امواج در نقطه رتیکل:', waveRight, 18);
+
+            ctx.font = '10px monospace';
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#38bdf8';
+            ctx.fillText('― E₁', waveLeft, 34);
+            ctx.fillStyle = '#fbbf24';
+            ctx.fillText('― E₂', waveLeft + 42, 34);
+            ctx.fillStyle = '#34d399';
+            ctx.fillText('― E_sum', waveLeft + 84, 34);
+
+            ctx.beginPath();
+            for (let px = waveLeft; px <= waveRight; px++) {
+                const kx = ((px - waveLeft) / waveWidth) * 4.0 * Math.PI;
+                const y = waveCy - waveAmp * Math.sin(kx - state.waveAnimPhase);
+                if (px === waveLeft) ctx.moveTo(px, y);
+                else ctx.lineTo(px, y);
+            }
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.75)';
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+
+            ctx.beginPath();
+            for (let px = waveLeft; px <= waveRight; px++) {
+                const kx = ((px - waveLeft) / waveWidth) * 4.0 * Math.PI;
+                const y = waveCy - waveAmp * Math.sin(kx - state.waveAnimPhase + deltaPhi);
+                if (px === waveLeft) ctx.moveTo(px, y);
+                else ctx.lineTo(px, y);
+            }
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.75)';
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+
+            ctx.beginPath();
+            for (let px = waveLeft; px <= waveRight; px++) {
+                const kx = ((px - waveLeft) / waveWidth) * 4.0 * Math.PI;
+                const e1 = Math.sin(kx - state.waveAnimPhase);
+                const e2 = Math.sin(kx - state.waveAnimPhase + deltaPhi);
+                const y = waveCy - (waveAmp * 0.85) * (e1 + e2);
+                if (px === waveLeft) ctx.moveTo(px, y);
+                else ctx.lineTo(px, y);
+            }
+            ctx.strokeStyle = '#34d399';
+            ctx.lineWidth = 2.4;
+            ctx.stroke();
+
+            const cosHalf = Math.abs(Math.cos(deltaPhi / 2.0));
+            let interfText = 'تداخل میانی';
+            let interfCol = '#94a3b8';
+            if (cosHalf > 0.85) {
+                interfText = 'تداخل سازنده (حلقه روشن)';
+                interfCol = '#34d399';
+            } else if (cosHalf < 0.25) {
+                interfText = 'تداخل ویرانگر (حلقه تاریک)';
+                interfCol = '#fb7185';
+            }
+            ctx.fillStyle = interfCol;
+            ctx.font = 'bold 11px Vazirmatn, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(interfText, splitX / 2, h - 8);
+
+            const rightLeft = splitX + 12;
+            const rightW = w - rightLeft - 10;
+            const maxFovMm = 4.0 / state.eyepieceZoom;
+            const padTop = 26;
+            const padBottom = 24;
+            const plotH = h - padTop - padBottom;
+
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = 'bold 11px Vazirmatn, sans-serif';
+            ctx.textAlign = 'right';
+            ctx.fillText('پروفایل شدت نور حلقه‌ها در راستای افقی I(x):', w - 14, 18);
+
+            ctx.strokeStyle = 'rgba(51, 65, 85, 0.45)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(rightLeft, padTop);
+            ctx.lineTo(rightLeft + rightW, padTop);
+            ctx.moveTo(rightLeft, padTop + plotH / 2);
+            ctx.lineTo(rightLeft + rightW, padTop + plotH / 2);
+            ctx.moveTo(rightLeft, padTop + plotH);
+            ctx.lineTo(rightLeft + rightW, padTop + plotH);
+            ctx.stroke();
+
+            let strokeCol = '#38bdf8';
+            if (!state.isWhiteLight) {
+                const rgb = wavelengthToRGB(state.wavelengthNm);
+                strokeCol = `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`;
+            }
+
+            ctx.save();
+            ctx.beginPath();
+            for (let i = 0; i <= rightW; i++) {
+                const px = rightLeft + i;
+                const x_mm = ((i / rightW) * 2.0 - 1.0) * maxFovMm;
+                const sample = getRadialColorAndIntensity(Math.abs(x_mm));
+                const py = padTop + plotH * (1.0 - sample.intensity);
+                if (i === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+            }
+            ctx.strokeStyle = strokeCol;
+            ctx.lineWidth = 2.2;
+            ctx.stroke();
+
+            ctx.lineTo(rightLeft + rightW, padTop + plotH);
+            ctx.lineTo(rightLeft, padTop + plotH);
+            ctx.closePath();
+            ctx.fillStyle = state.isWhiteLight ? 'rgba(255, 255, 255, 0.08)' : strokeCol.replace('rgb', 'rgba').replace(')', ', 0.15)');
+            ctx.fill();
+            ctx.restore();
+
+            const markerPx = rightLeft + (((state.micrometerXmm / maxFovMm) + 1.0) * 0.5 * rightW);
+            const currentSample = getRadialColorAndIntensity(Math.abs(state.micrometerXmm));
+            const markerPy = padTop + plotH * (1.0 - currentSample.intensity);
+
+            ctx.strokeStyle = '#34d399';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([4, 3]);
+            ctx.beginPath();
+            ctx.moveTo(markerPx, padTop - 4);
+            ctx.lineTo(markerPx, h - padBottom);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.fillStyle = '#34d399';
+            ctx.beginPath();
+            ctx.arc(markerPx, markerPy, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '10px monospace';
+            ctx.textAlign = 'center';
+            for (let frac = -1; frac <= 1; frac += 0.5) {
+                const val = frac * maxFovMm;
+                const px = rightLeft + (frac + 1) * 0.5 * rightW;
+                if (px > rightLeft + 15 && px < rightLeft + rightW - 15) {
+                    ctx.fillText(`${val >= 0 ? '+' : ''}${val.toFixed(1)} mm`, px, h - 6);
+                }
+            }
+        }
+
+        // Render 2D Optical Apparatus Schematic
+        function renderApparatusSchematic() {
+            const canvas = document.getElementById('apparatusCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+
+            ctx.clearRect(0, 0, w, h);
+            const midX = Math.floor(w * 0.52);
+
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(midX, 10);
+            ctx.lineTo(midX, h - 10);
+            ctx.stroke();
+
+            let rayColor = '#fbbf24';
+            if (!state.isWhiteLight) {
+                const rgb = wavelengthToRGB(state.wavelengthNm);
+                rayColor = `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`;
+            } else {
+                rayColor = '#f8fafc';
+            }
+
+            const appCx = midX * 0.56;
+            const plateY = 230;
+
+            ctx.fillStyle = '#1e293b';
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 1.5;
+            ctx.fillRect(22, 105, 42, 54);
+            ctx.strokeRect(22, 105, 42, 54);
+
+            ctx.fillStyle = rayColor;
+            ctx.beginPath();
+            ctx.arc(43, 132, 10, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = '11px Vazirmatn, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('چشمه نور (λ)', 45, 176);
+
+            const colX = 105;
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.22)';
+            ctx.strokeStyle = '#38bdf8';
+            ctx.beginPath();
+            ctx.ellipse(colX, 132, 6, 32, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillText('موازی‌ساز', colX, 180);
+
+            ctx.save();
+            ctx.translate(appCx, 132);
+            ctx.rotate(-Math.PI / 4);
+            ctx.fillStyle = 'rgba(192, 132, 252, 0.28)';
+            ctx.strokeStyle = '#c084fc';
+            ctx.fillRect(-38, -3, 76, 6);
+            ctx.strokeRect(-38, -3, 76, 6);
+            ctx.restore();
+            ctx.fillStyle = '#c084fc';
+            ctx.fillText('تیغه ۴۵ درجه', appCx + 58, 125);
+
+            const micOffsetPx = (state.micrometerXmm / 4.0) * 18;
+            const micX = appCx + micOffsetPx;
+            ctx.fillStyle = '#334155';
+            ctx.strokeStyle = '#64748b';
+            ctx.fillRect(micX - 18, 22, 36, 52);
+            ctx.strokeRect(micX - 18, 22, 36, 52);
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(micX - 12, 12, 24, 10);
+            ctx.fillStyle = '#34d399';
+            ctx.fillText('میکروسکوپ متحرک', appCx, 14);
+
+            if (state.refractiveIndex > 1.01) {
+                ctx.fillStyle = 'rgba(56, 189, 248, 0.22)';
+                ctx.fillRect(appCx - 70, plateY - 16, 140, 16);
+            }
+
+            ctx.fillStyle = 'rgba(148, 163, 184, 0.25)';
+            ctx.strokeStyle = '#94a3b8';
+            ctx.fillRect(appCx - 75, plateY, 150, 16);
+            ctx.strokeRect(appCx - 75, plateY, 150, 16);
+
+            const curveDepth = 22 / Math.sqrt(state.radiusM);
+            const lensTopY = plateY - curveDepth - (state.gapT0Nm / 30);
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.30)';
+            ctx.strokeStyle = '#38bdf8';
+            ctx.beginPath();
+            ctx.moveTo(appCx - 70, lensTopY);
+            ctx.lineTo(appCx + 70, lensTopY);
+            ctx.quadraticCurveTo(appCx, plateY + curveDepth - (state.gapT0Nm / 30), appCx - 70, lensTopY);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#cbd5e1';
+            ctx.fillText('عدسی تخت-محدب روی تیغه شیشه‌ای', appCx, plateY + 34);
+
+            ctx.strokeStyle = rayColor;
+            ctx.lineWidth = 1.6;
+            for (let dy of [-14, 0, 14]) {
+                ctx.beginPath();
+                ctx.moveTo(54, 132);
+                ctx.lineTo(colX, 132 + dy);
+                const hitX = appCx + dy;
+                ctx.lineTo(hitX, 132 + dy);
+                ctx.lineTo(hitX, plateY);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.setLineDash([4, 3]);
+                ctx.moveTo(hitX + 3, plateY);
+                ctx.lineTo(hitX + 3, 74);
+                ctx.stroke();
+                ctx.setLineDash([]);
+            }
+
+            const zoomLeft = midX + 25;
+            const zoomRight = w - 25;
+            const zoomW = zoomRight - zoomLeft;
+            const wedgeBaseY = 225;
+
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = 'bold 12px Vazirmatn, sans-serif';
+            ctx.textAlign = 'right';
+            ctx.fillText('بزرگنمایی گُوه هوا و تداخل دو پرتو بازتابی (R₁ و R₂):', zoomRight, 28);
+
+            ctx.fillStyle = 'rgba(148, 163, 184, 0.25)';
+            ctx.strokeStyle = '#94a3b8';
+            ctx.fillRect(zoomLeft, wedgeBaseY, zoomW, 24);
+            ctx.strokeRect(zoomLeft, wedgeBaseY, zoomW, 24);
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = '11px Vazirmatn, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('تیغه شیشه‌ای تخت (محیط غلیظ: n_g ≈ 1.52)', zoomLeft + zoomW / 2, wedgeBaseY + 16);
+
+            const gapOffsetPx = (state.gapT0Nm / 350) * 18;
+            const contactX = zoomLeft + 30;
+            const contactY = wedgeBaseY - gapOffsetPx;
+
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(contactX, 65);
+            ctx.lineTo(zoomRight, 65);
+            ctx.lineTo(zoomRight, contactY - 78);
+            ctx.quadraticCurveTo(contactX + 90, contactY, contactX, contactY);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#7dd3fc';
+            ctx.fillText('عدسی تخت-محدب (شعاع انحنا R)', zoomLeft + zoomW * 0.55, 92);
+
+            const rayX = zoomLeft + zoomW * 0.62;
+            const normX = (rayX - contactX) / (zoomRight - contactX);
+            const upperSurfaceY = contactY - 78 * Math.pow(normX, 1.85);
+
+            ctx.strokeStyle = rayColor;
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(rayX - 24, 45);
+            ctx.lineTo(rayX, upperSurfaceY);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#38bdf8';
+            ctx.beginPath();
+            ctx.moveTo(rayX, upperSurfaceY);
+            ctx.lineTo(rayX + 18, 45);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#fbbf24';
+            ctx.beginPath();
+            ctx.moveTo(rayX, upperSurfaceY);
+            ctx.lineTo(rayX + 8, wedgeBaseY);
+            ctx.lineTo(rayX + 32, 45);
+            ctx.stroke();
+
+            ctx.font = 'bold 11px monospace';
+            ctx.fillStyle = '#38bdf8';
+            ctx.fillText('R₁ (Δφ = 0)', rayX - 5, 42);
+            ctx.fillStyle = '#fbbf24';
+            ctx.fillText('R₂ (Δφ = π)', rayX + 55, 42);
+
+            ctx.strokeStyle = '#34d399';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(rayX - 18, upperSurfaceY);
+            ctx.lineTo(rayX - 18, wedgeBaseY);
+            ctx.stroke();
+            ctx.fillStyle = '#34d399';
+            ctx.fillText('t ≈ r²/2R', rayX - 55, (upperSurfaceY + wedgeBaseY) / 2 + 4);
+
+            ctx.strokeStyle = '#f43f5e';
+            ctx.beginPath();
+            ctx.moveTo(contactX, wedgeBaseY + 34);
+            ctx.lineTo(rayX, wedgeBaseY + 34);
+            ctx.stroke();
+            ctx.fillStyle = '#fb7185';
+            ctx.fillText('شعاع حلقه (r)', (contactX + rayX) / 2, wedgeBaseY + 48);
+        }
+
+        /***********************************************************************
+         * 5. REGRESSION CHART & LATEX-POWERED STREAMLINED CALCULATIONS
+         ***********************************************************************/
+        function renderRegressionChart() {
+            const tbody = document.getElementById('labDataTableBody');
+            tbody.innerHTML = '';
+
+            const validPoints = [];
+
+            for (let m = 1; m <= 8; m++) {
+                const row = state.labData[m];
+                const hasBoth = row.xR !== null && row.xL !== null;
+                const Dm = hasBoth ? Math.abs(row.xR - row.xL) : null;
+                const Dm2 = hasBoth ? (Dm * Dm) : null;
+
+                if (hasBoth) {
+                    validPoints.push({ m: m, Dm: Dm, Dm2: Dm2 });
+                }
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-900/90 transition';
+                tr.innerHTML = `
+                    <td class="py-1.5 px-2 font-bold text-slate-200">$m = ${m}$</td>
+                    <td class="py-1.5 px-2 text-purple-300">${row.xR !== null ? `$${row.xR >= 0 ? '+' : ''}${row.xR.toFixed(3)}$` : '--'}</td>
+                    <td class="py-1.5 px-2 text-sky-300">${row.xL !== null ? `$${row.xL >= 0 ? '+' : ''}${row.xL.toFixed(3)}$` : '--'}</td>
+                    <td class="py-1.5 px-2 font-bold text-emerald-300">${Dm !== null ? `$${Dm.toFixed(3)}$` : '--'}</td>
+                    <td class="py-1.5 px-2 font-bold text-amber-300">${Dm2 !== null ? `$${Dm2.toFixed(3)}$` : '--'}</td>
+                `;
+                tbody.appendChild(tr);
+            }
+
+            updateFullscreenRingStatusBox();
+
+            // Draw Regression Canvas with Visual Slope Triangle
+            const canvas = document.getElementById('regressionCanvas');
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            const padL = 48, padR = 20, padT = 18, padB = 28;
+            const plotW = w - padL - padR;
+            const plotH = h - padT - padB;
+
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(padL, padT);
+            ctx.lineTo(padL, padT + plotH);
+            ctx.lineTo(padL + plotW, padT + plotH);
+            ctx.stroke();
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '10px monospace';
+            ctx.textAlign = 'center';
+            for (let m = 1; m <= 8; m++) {
+                const px = padL + ((m - 0.5) / 8.0) * plotW;
+                ctx.fillText(`m=${m}`, px, h - 8);
+            }
+
+            if (validPoints.length < 2) {
+                ctx.fillStyle = '#64748b';
+                ctx.font = '12px Vazirmatn, sans-serif';
+                ctx.fillText('حداقل ۲ حلقه را در جدول بالا ثبت کنید', padL + plotW / 2, padT + plotH / 2);
+                document.getElementById('regressionSlopeText').textContent = 'S = -- mm²';
+                updateDetailedCalculations();
+                triggerMathJaxTypeset([tbody]);
+                return;
+            }
+
+            let sumM = 0, sumY = 0, sumMY = 0, sumM2 = 0, maxY = 0;
+            for (const pt of validPoints) {
+                sumM += pt.m;
+                sumY += pt.Dm2;
+                sumMY += pt.m * pt.Dm2;
+                sumM2 += pt.m * pt.m;
+                if (pt.Dm2 > maxY) maxY = pt.Dm2;
+            }
+            const N = validPoints.length;
+            const slope = (N * sumMY - sumM * sumY) / (N * sumM2 - sumM * sumM);
+            const intercept = (sumY - slope * sumM) / N;
+
+            const yScaleMax = Math.max(maxY * 1.15, 1.0);
+
+            ctx.textAlign = 'right';
+            for (let i = 0; i <= 3; i++) {
+                const val = (yScaleMax * i) / 3;
+                const py = padT + plotH - (i / 3) * plotH;
+                ctx.fillText(val.toFixed(1), padL - 6, py + 3);
+            }
+
+            // Best-fit line
+            const x1 = padL + ((0.5) / 8.0) * plotW;
+            const y1 = padT + plotH - ((slope * 1 + intercept) / yScaleMax) * plotH;
+            const x2 = padL + ((7.5) / 8.0) * plotW;
+            const y2 = padT + plotH - ((slope * 8 + intercept) / yScaleMax) * plotH;
+
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.9)';
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+
+            // Draw Visual Slope Triangle (between m=2 and m=6 on the fit line)
+            const triM1 = 2, triM2 = 6;
+            const tx1 = padL + ((triM1 - 0.5) / 8.0) * plotW;
+            const ty1 = padT + plotH - ((slope * triM1 + intercept) / yScaleMax) * plotH;
+            const tx2 = padL + ((triM2 - 0.5) / 8.0) * plotW;
+            const ty2 = padT + plotH - ((slope * triM2 + intercept) / yScaleMax) * plotH;
+
+            ctx.strokeStyle = 'rgba(52, 211, 153, 0.85)';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([4, 3]);
+            ctx.beginPath();
+            ctx.moveTo(tx1, ty1);
+            ctx.lineTo(tx2, ty1);
+            ctx.lineTo(tx2, ty2);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.fillStyle = '#34d399';
+            ctx.font = 'bold 10px monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText(`Δm = ${triM2 - triM1}`, (tx1 + tx2) / 2, ty1 + 13);
+            ctx.textAlign = 'left';
+            ctx.fillText(`ΔD² = ${(slope * (triM2 - triM1)).toFixed(2)}`, tx2 + 5, (ty1 + ty2) / 2 + 4);
+
+            // Scatter points
+            for (const pt of validPoints) {
+                const px = padL + ((pt.m - 0.5) / 8.0) * plotW;
+                const py = padT + plotH - (pt.Dm2 / yScaleMax) * plotH;
+
+                ctx.fillStyle = '#fbbf24';
+                ctx.beginPath();
+                ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#0f172a';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+            }
+
+            document.getElementById('regressionSlopeText').textContent = `S = ${slope.toFixed(4)} mm²`;
+
+            updateDetailedCalculations();
+            triggerMathJaxTypeset([tbody, document.getElementById('calculationDashboard')]);
+        }
+
+        // Streamlined & LaTeX-Rich Calculation Dashboard Updater
+        function updateDetailedCalculations() {
+            const validPoints = [];
+            for (let m = 1; m <= 8; m++) {
+                const row = state.labData[m];
+                if (row && row.xR !== null && row.xL !== null) {
+                    const Dm = Math.abs(row.xR - row.xL);
+                    validPoints.push({ m: m, Dm: Dm, Dm2: Dm * Dm });
+                }
+            }
+
+            const warningEl = document.getElementById('calcInsufficientWarning');
+            const contentEl = document.getElementById('calcMainContent');
+            if (!warningEl || !contentEl) return;
+
+            if (validPoints.length < 2) {
+                warningEl.classList.remove('hidden');
+                contentEl.classList.add('hidden');
+                return;
+            }
+            warningEl.classList.add('hidden');
+            contentEl.classList.remove('hidden');
+
+            const trueLambdaNm = state.isWhiteLight ? 550.0 : state.wavelengthNm;
+            const trueLambdaMm = trueLambdaNm * 1e-6;
+            const trueR_m = state.radiusM;
+            const trueR_mm = trueR_m * 1000.0;
+            const trueC_mInv = 1.0 / trueR_m;
+            const n = state.refractiveIndex;
+
+            // 1. PAIRWISE MATHEMATICAL METHOD
+            const stepMode = document.getElementById('calcStepPSelect').value;
+            const pairs = [];
+            const N = validPoints.length;
+
+            if (stepMode === 'auto') {
+                const half = Math.floor(N / 2);
+                for (let i = 0; i < half; i++) {
+                    pairs.push({ pt1: validPoints[i], pt2: validPoints[i + half] });
+                }
+            } else {
+                const desiredP = parseInt(stepMode, 10);
+                for (let i = 0; i < N; i++) {
+                    for (let j = i + 1; j < N; j++) {
+                        if (validPoints[j].m - validPoints[i].m === desiredP) {
+                            pairs.push({ pt1: validPoints[i], pt2: validPoints[j] });
+                        }
+                    }
+                }
+                if (pairs.length === 0) {
+                    for (let i = 0; i < N - 1; i++) {
+                        pairs.push({ pt1: validPoints[i], pt2: validPoints[i + 1] });
+                    }
+                }
+            }
+
+            const pairTbody = document.getElementById('pairwiseCalcTableBody');
+            pairTbody.innerHTML = '';
+
+            let sumLambdaNm = 0, sumR_m = 0, sumPerRingDiff = 0;
+
+            pairs.forEach((pr) => {
+                const p = pr.pt2.m - pr.pt1.m;
+                const deltaD2 = pr.pt2.Dm2 - pr.pt1.Dm2;
+                const perRingDiff = deltaD2 / p;
+
+                const lambda_k_nm = ((n * deltaD2) / (4.0 * p * trueR_mm)) * 1e6;
+                const R_k_m = ((n * deltaD2) / (4.0 * p * trueLambdaMm)) / 1000.0;
+
+                sumLambdaNm += lambda_k_nm;
+                sumR_m += R_k_m;
+                sumPerRingDiff += perRingDiff;
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-900/80';
+                tr.innerHTML = `
+                    <td class="py-2 px-2 text-slate-200">$(m_${pr.pt1.m}, m_${pr.pt2.m})$</td>
+                    <td class="py-2 px-2 text-emerald-400">$p = ${p}$</td>
+                    <td class="py-2 px-2 text-sky-300">$${deltaD2.toFixed(3)}$</td>
+                    <td class="py-2 px-2 text-amber-300 font-bold">$${lambda_k_nm.toFixed(1)}$</td>
+                    <td class="py-2 px-2 text-purple-300 font-bold">$${R_k_m.toFixed(3)}$</td>
+                `;
+                pairTbody.appendChild(tr);
+            });
+
+            const K = pairs.length;
+            const mathLambdaNm = sumLambdaNm / K;
+            const mathR_m = sumR_m / K;
+            const mathC_mInv = 1.0 / mathR_m;
+            const meanDeltaD2OverP = sumPerRingDiff / K;
+
+            document.getElementById('pairTableSubtitle').textContent = `میانگین از ${K} جفت‌حلقه`;
+
+            // 2. GRAPHICAL REGRESSION METHOD (OLS)
+            let sumM = 0, sumY = 0;
+            validPoints.forEach(pt => { sumM += pt.m; sumY += pt.Dm2; });
+            const meanM = sumM / N;
+            const meanY = sumY / N;
+
+            let sumXY = 0, sumXX = 0;
+            validPoints.forEach(pt => {
+                sumXY += (pt.m - meanM) * (pt.Dm2 - meanY);
+                sumXX += (pt.m - meanM) * (pt.m - meanM);
+            });
+
+            const graphSlope = sumXY / sumXX;
+            const graphLambdaNm = ((n * graphSlope) / (4.0 * trueR_mm)) * 1e6;
+            const graphR_m = ((n * graphSlope) / (4.0 * trueLambdaMm)) / 1000.0;
+            const graphC_mInv = 1.0 / graphR_m;
+
+            const maxPt = validPoints[validPoints.length - 1];
+            const sagittaUm = ((maxPt.Dm2) / (8.0 * (graphR_m * 1000.0))) * 1000.0;
+
+            // Render Concise LaTeX Step-by-Step Boxes
+            document.getElementById('mathLambdaLaTeXBox').innerHTML = `
+                $$\\overline{\\left(\\frac{\\Delta D^2}{p}\\right)} = ${meanDeltaD2OverP.toFixed(4)}\\text{ mm}^2$$
+                $$\\lambda_{\\text{math}} = \\frac{${n.toFixed(3)} \\times ${meanDeltaD2OverP.toFixed(4)}}{4 \\times ${trueR_mm.toFixed(0)}} = \\mathbf{${mathLambdaNm.toFixed(1)}\\text{ nm}}$$
+            `;
+
+            document.getElementById('graphLambdaLaTeXBox').innerHTML = `
+                $$S = \\frac{\\Delta D^2}{\\Delta m} = ${graphSlope.toFixed(4)}\\text{ mm}^2$$
+                $$\\lambda_{\\text{graph}} = \\frac{${n.toFixed(3)} \\times ${graphSlope.toFixed(4)}}{4 \\times ${trueR_mm.toFixed(0)}} = \\mathbf{${graphLambdaNm.toFixed(1)}\\text{ nm}}$$
+            `;
+
+            document.getElementById('curvatureLaTeXBox').innerHTML = `
+                $$R_{\\text{exp}} = \\frac{${n.toFixed(3)} \\times ${graphSlope.toFixed(4)}}{4 \\times (${trueLambdaNm.toFixed(1)}\\times 10^{-6})} = \\mathbf{${graphR_m.toFixed(3)}\\text{ m}}$$
+                $$C = \\frac{1}{R} = \\mathbf{${graphC_mInv.toFixed(3)}\\text{ m}^{-1}} \\; , \\; h_{${maxPt.m}} = \\mathbf{${sagittaUm.toFixed(2)}\\,\\mu\\text{m}}$$
+            `;
+
+            // Errors
+            const errLambdaMath = Math.abs((mathLambdaNm - trueLambdaNm) / trueLambdaNm) * 100.0;
+            const errLambdaGraph = Math.abs((graphLambdaNm - trueLambdaNm) / trueLambdaNm) * 100.0;
+            const errRMath = Math.abs((mathR_m - trueR_m) / trueR_m) * 100.0;
+            const errRGraph = Math.abs((graphR_m - trueR_m) / trueR_m) * 100.0;
+            const errCMath = Math.abs((mathC_mInv - trueC_mInv) / trueC_mInv) * 100.0;
+            const errCGraph = Math.abs((graphC_mInv - trueC_mInv) / trueC_mInv) * 100.0;
+
+            // Populate Final Summary Comparison Table with LaTeX
+            const compTbody = document.getElementById('finalComparisonTableBody');
+            compTbody.innerHTML = `
+                <tr class="hover:bg-slate-900/70">
+                    <td class="py-2.5 px-2 text-right font-bold text-amber-300">طول موج ($\lambda$)</td>
+                    <td class="py-2.5 px-2 text-slate-300">$${trueLambdaNm.toFixed(1)}\\text{ nm}$</td>
+                    <td class="py-2.5 px-2 text-emerald-300 font-bold">$${mathLambdaNm.toFixed(1)}\\text{ nm}$</td>
+                    <td class="py-2.5 px-2 text-sky-300 font-bold">$${graphLambdaNm.toFixed(1)}\\text{ nm}$</td>
+                    <td class="py-2.5 px-2 text-amber-300">$${errLambdaMath.toFixed(2)}\\% \\;/\\; ${errLambdaGraph.toFixed(2)}\\%$</td>
+                </tr>
+                <tr class="hover:bg-slate-900/70">
+                    <td class="py-2.5 px-2 text-right font-bold text-sky-300">شعاع انحنا ($R$)</td>
+                    <td class="py-2.5 px-2 text-slate-300">$${trueR_m.toFixed(3)}\\text{ m}$</td>
+                    <td class="py-2.5 px-2 text-emerald-300 font-bold">$${mathR_m.toFixed(3)}\\text{ m}$</td>
+                    <td class="py-2.5 px-2 text-sky-300 font-bold">$${graphR_m.toFixed(3)}\\text{ m}$</td>
+                    <td class="py-2.5 px-2 text-amber-300">$${errRMath.toFixed(2)}\\% \\;/\\; ${errRGraph.toFixed(2)}\\%$</td>
+                </tr>
+                <tr class="hover:bg-slate-900/70">
+                    <td class="py-2.5 px-2 text-right font-bold text-purple-300">خمیدگی شیشه ($C = \\frac{1}{R}$)</td>
+                    <td class="py-2.5 px-2 text-slate-300">$${trueC_mInv.toFixed(3)}\\text{ m}^{-1}$</td>
+                    <td class="py-2.5 px-2 text-emerald-300 font-bold">$${mathC_mInv.toFixed(3)}\\text{ m}^{-1}$</td>
+                    <td class="py-2.5 px-2 text-sky-300 font-bold">$${graphC_mInv.toFixed(3)}\\text{ m}^{-1}$</td>
+                    <td class="py-2.5 px-2 text-amber-300">$${errCMath.toFixed(2)}\\% \\;/\\; ${errCGraph.toFixed(2)}\\%$</td>
+                </tr>
+            `;
+
+            triggerMathJaxTypeset([document.getElementById('calculationDashboard')]);
+        }
+
+        function scrollToCalcDashboard() {
+            if (state.activeTab !== 'simulator') {
+                switchMainTab('simulator');
+            }
+            const el = document.getElementById('calculationDashboard');
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        /***********************************************************************
+         * 6. USER INTERACTION HANDLERS & CONTROLS
+         ***********************************************************************/
+        function showToast(msg, iconClass = 'fa-circle-check text-emerald-400') {
+            const toast = document.getElementById('toastNotification');
+            const icon = document.getElementById('toastIcon');
+            const text = document.getElementById('toastMessage');
+
+            icon.className = `fa-solid ${iconClass} text-lg`;
+            text.textContent = msg;
+
+            toast.classList.remove('hidden', 'translate-y-2', 'opacity-0');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 2600);
+        }
+
+        function switchMainTab(tab) {
+            state.activeTab = tab;
+            const secSim = document.getElementById('sectionSimulator');
+            const secPres = document.getElementById('sectionPresentation');
+            const btnSim = document.getElementById('tabBtnSim');
+            const btnPres = document.getElementById('tabBtnPres');
+
+            if (tab === 'simulator') {
+                secSim.classList.remove('hidden');
+                secPres.classList.add('hidden');
+                btnSim.className = 'flex-1 md:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 bg-gradient-to-l from-sky-500/20 to-purple-500/20 text-sky-300 border border-sky-400/40 shadow-md';
+                btnPres.className = 'flex-1 md:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 text-slate-400 hover:text-slate-200 border border-transparent';
+                renderAllCanvases();
+            } else {
+                secSim.classList.add('hidden');
+                secPres.classList.remove('hidden');
+                btnPres.className = 'flex-1 md:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 bg-gradient-to-l from-purple-500/20 to-sky-500/20 text-purple-300 border border-purple-400/40 shadow-md';
+                btnSim.className = 'flex-1 md:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 text-slate-400 hover:text-slate-200 border border-transparent';
+                updatePresentationDisplay();
+            }
+        }
+
+        function selectLampPreset(presetKey) {
+            const presets = {
+                sodium:        { wl: 589.3, white: false, name: 'لامپ بخار سدیم (خط D)' },
+                hene:          { wl: 632.8, white: false, name: 'لیزر هلیوم-نئون (He-Ne)' },
+                mercury_green: { wl: 546.1, white: false, name: 'لامپ بخار جیوه (خط سبز)' },
+                mercury_blue:  { wl: 435.8, white: false, name: 'لامپ بخار جیوه (خط آبی)' },
+                white:         { wl: 550.0, white: true,  name: 'چشمه نور سفید (پلی‌کروماتیک)' }
+            };
+
+            const p = presets[presetKey];
+            state.wavelengthNm = p.wl;
+            state.isWhiteLight = p.white;
+            state.sourceName = p.name;
+
+            document.getElementById('sliderWavelength').value = p.wl;
+            document.getElementById('labelWavelength').textContent = p.white ? 'طیف مرئی (400-700nm)' : `${p.wl.toFixed(1)} nm`;
+
+            ['sodium', 'hene', 'mercury_green', 'mercury_blue', 'white'].forEach(k => {
+                const btn = document.getElementById(`lampBtn_${k}`);
+                if (k === presetKey) {
+                    btn.className = 'p-2 rounded-xl border text-right transition flex items-center gap-2 bg-sky-500/20 border-sky-400 text-sky-200 ' + (k === 'white' ? 'col-span-2 sm:col-span-2 justify-between' : '');
+                } else {
+                    btn.className = 'p-2 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:border-slate-600 text-right transition flex items-center gap-2 ' + (k === 'white' ? 'col-span-2 sm:col-span-2 justify-between' : '');
+                }
+            });
+
+            renderAllCanvases();
+            updateDetailedCalculations();
+        }
+
+        function setMediumN(nVal, name) {
+            state.refractiveIndex = nVal;
+            state.mediumName = name;
+            document.getElementById('sliderRefractiveN').value = nVal;
+            document.getElementById('labelRefractiveN').textContent = `n = ${nVal.toFixed(3)}`;
+
+            const mapIds = { '1.000': 'medBtn_1000', '1.333': 'medBtn_1333', '1.473': 'medBtn_1473', '1.515': 'medBtn_1515' };
+            Object.values(mapIds).forEach(id => {
+                document.getElementById(id).className = 'py-1.5 px-2 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-700 hover:border-slate-500 transition';
+            });
+            const activeId = mapIds[nVal.toFixed(3)];
+            if (activeId) {
+                document.getElementById(activeId).className = 'py-1.5 px-2 rounded-lg text-[11px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40 transition';
+            }
+
+            renderAllCanvases();
+            updateDetailedCalculations();
+        }
+
+        function setObservationMode(mode) {
+            state.mode = mode;
+            const btnRef = document.getElementById('modeBtnReflected');
+            const btnTrans = document.getElementById('modeBtnTransmitted');
+            const subLabel = document.getElementById('modeSubLabel');
+            const eqRef = document.getElementById('eqReflected');
+            const eqTrans = document.getElementById('eqTransmitted');
+
+            if (mode === 'reflected') {
+                btnRef.className = 'py-1.5 rounded-lg text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40 transition';
+                btnTrans.className = 'py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 transition';
+                subLabel.textContent = 'مرکز تاریک (تغییر فاز π رادیان)';
+                if (eqRef) eqRef.classList.remove('hidden');
+                if (eqTrans) eqTrans.classList.add('hidden');
+            } else {
+                btnTrans.className = 'py-1.5 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40 transition';
+                btnRef.className = 'py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-slate-200 transition';
+                subLabel.textContent = 'مرکز روشن (بدون تغییر فاز مؤثر)';
+                if (eqRef) eqRef.classList.add('hidden');
+                if (eqTrans) eqTrans.classList.remove('hidden');
+            }
+            renderAllCanvases();
+        }
+
+        function setEyepieceZoom(z) {
+            state.eyepieceZoom = z;
+            [1, 1.6, 2.5].forEach((val, idx) => {
+                const btn = document.getElementById(`zoomBtn${idx + 1}`);
+                const fsBtn = document.getElementById(`fsZoomBtn${idx + 1}`);
+                const activeClass = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40';
+                const inactiveClass = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-400 border border-slate-700 hover:text-slate-200';
+                if (btn) btn.className = val === z ? activeClass : inactiveClass;
+                if (fsBtn) fsBtn.className = val === z ? activeClass : inactiveClass;
+            });
+            renderAllCanvases();
+        }
+
+        function nudgeMicrometer(deltaMm, resetZero = false) {
+            if (resetZero) {
+                state.micrometerXmm = 0.000;
+            } else {
+                state.micrometerXmm = Math.max(-4.0, Math.min(4.0, state.micrometerXmm + deltaMm));
+            }
+            renderAllCanvases();
+        }
+
+        function getExactDarkRingRadiusMm(m) {
+            const effLambdaNm = state.isWhiteLight ? 550.0 : state.wavelengthNm;
+            let requiredSagittaNm = (m * effLambdaNm) / (2.0 * state.refractiveIndex) - state.gapT0Nm;
+            while (requiredSagittaNm <= 0) {
+                m++;
+                requiredSagittaNm = (m * effLambdaNm) / (2.0 * state.refractiveIndex) - state.gapT0Nm;
+            }
+            const R_mm = state.radiusM * 1000.0;
+            const sagitta_mm = requiredSagittaNm * 1e-6;
+            return Math.sqrt(Math.max(0, 2.0 * R_mm * sagitta_mm));
+        }
+
+        function snapToDarkRing(side) {
+            const m = parseInt(document.getElementById('quickRingSelect').value, 10);
+            const r_mm = getExactDarkRingRadiusMm(m);
+            state.micrometerXmm = side === 'right' ? r_mm : -r_mm;
+            syncRingOrderSelects(Math.min(8, m));
+            renderAllCanvases();
+            showToast(`رتیکل میکروسکوپ روی لبه ${side === 'right' ? 'راست' : 'چپ'} حلقه تاریک m=${m} تنظیم شد.`);
+        }
+
+        function recordCurrentPosition(side) {
+            const selectEl = state.isFullscreenEyepiece
+                ? document.getElementById('fsRecordRingOrderSelect')
+                : document.getElementById('recordRingOrderSelect');
+            const m = parseInt(selectEl.value, 10);
+
+            if (side === 'R') {
+                state.labData[m].xR = state.micrometerXmm;
+                showToast(`عدد XR = ${state.micrometerXmm.toFixed(3)} mm برای مرتبه m = ${m} در گزارش کار ثبت شد.`);
+            } else {
+                state.labData[m].xL = state.micrometerXmm;
+                showToast(`عدد XL = ${state.micrometerXmm.toFixed(3)} mm برای مرتبه m = ${m} در گزارش کار ثبت شد.`);
+            }
+            renderRegressionChart();
+        }
+
+        function autoPopulateLabData() {
+            for (let m = 1; m <= 8; m++) {
+                const exactR = getExactDarkRingRadiusMm(m);
+                const jitterR = (Math.random() - 0.5) * 0.0025;
+                const jitterL = (Math.random() - 0.5) * 0.0025;
+                state.labData[m].xR = exactR + jitterR;
+                state.labData[m].xL = -exactR + jitterL;
+            }
+            renderRegressionChart();
+            showToast('داده‌های هر ۸ حلقه تاریک ثبت و محاسبات LaTeX به‌روزرسانی شد.');
+        }
+
+        function clearLabData() {
+            for (let m = 1; m <= 8; m++) {
+                state.labData[m].xR = null;
+                state.labData[m].xL = null;
+            }
+            renderRegressionChart();
+            showToast('جدول گزارش کار پاک شد.', 'fa-trash-can text-rose-400');
+        }
+
+        function resetOpticalDefaults() {
+            state.radiusM = 1.00;
+            state.gapT0Nm = 0;
+            state.micrometerXmm = 0.000;
+            state.eyepieceZoom = 1.0;
+
+            document.getElementById('sliderRadiusR').value = 1.00;
+            document.getElementById('labelRadiusR').textContent = '1.000 m (1000 mm)';
+            document.getElementById('sliderGapT0').value = 0;
+            document.getElementById('labelGapT0').textContent = '0 nm';
+
+            setMediumN(1.000, 'فیلم نازک هوا (Air)');
+            setObservationMode('reflected');
+            selectLampPreset('sodium');
+            setEyepieceZoom(1);
+            autoPopulateLabData();
+            showToast('تمامی پارامترهای دستگاه به حالت استاندارد آزمایشگاه بازگردانی شدند.');
+        }
+
+        /***********************************************************************
+         * 7. PRESENTATION / ARTICLE MODE NAVIGATION
+         ***********************************************************************/
+        function initSlideIndicators() {
+            const container = document.getElementById('slideIndicators');
+            container.innerHTML = '';
+            for (let i = 0; i < state.totalSlides; i++) {
+                const btn = document.createElement('button');
+                btn.onclick = () => goToSlide(i);
+                btn.className = `w-7 h-7 rounded-lg text-xs font-bold transition ${
+                    i === state.currentSlide
+                        ? 'bg-sky-400 text-slate-950 shadow'
+                        : 'bg-slate-800 text-slate-400 hover:bg-slate-700'
+                }`;
+                btn.textContent = i + 1;
+                container.appendChild(btn);
+            }
+        }
+
+        function updatePresentationDisplay() {
+            const slides = document.querySelectorAll('.pres-slide');
+            const navBar = document.getElementById('slideNavControls');
+            const btnSlides = document.getElementById('viewModeSlidesBtn');
+            const btnArticle = document.getElementById('viewModeArticleBtn');
+
+            if (state.presViewMode === 'slides') {
+                navBar.classList.remove('hidden');
+                btnSlides.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-purple-500/25 text-purple-200 border border-purple-400/40 transition flex items-center gap-2';
+                btnArticle.className = 'px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-slate-200 transition flex items-center gap-2';
+
+                slides.forEach((el, idx) => {
+                    if (idx === state.currentSlide) el.classList.remove('hidden');
+                    else el.classList.add('hidden');
+                });
+                const persianNums = ['۱','۲','۳','۴','۵','۶','۷','۸'];
+                document.getElementById('currentSlideNum').textContent = persianNums[state.currentSlide];
+                initSlideIndicators();
+            } else {
+                navBar.classList.add('hidden');
+                btnArticle.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-purple-500/25 text-purple-200 border border-purple-400/40 transition flex items-center gap-2';
+                btnSlides.className = 'px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-slate-200 transition flex items-center gap-2';
+
+                slides.forEach(el => el.classList.remove('hidden'));
+            }
+            triggerMathJaxTypeset();
+        }
+
+        function setPresentationViewMode(mode) {
+            state.presViewMode = mode;
+            updatePresentationDisplay();
+        }
+
+        function changeSlide(delta) {
+            state.currentSlide = (state.currentSlide + delta + state.totalSlides) % state.totalSlides;
+            updatePresentationDisplay();
+        }
+
+        function goToSlide(index) {
+            state.currentSlide = index;
+            updatePresentationDisplay();
+        }
+
+        /***********************************************************************
+         * 8. EVENT LISTENERS & INITIALIZATION ON LOAD
+         ***********************************************************************/
+        function attachEyepieceDragEvents(canvasElement) {
+            if (!canvasElement) return;
+            let isDragging = false;
+
+            const updateFromPointer = (clientX) => {
+                const rect = canvasElement.getBoundingClientRect();
+                const normX = ((clientX - rect.left) / rect.width) * 2.0 - 1.0;
+                const maxFovMm = 4.0 / state.eyepieceZoom;
+                state.micrometerXmm = Math.max(-4.0, Math.min(4.0, normX * maxFovMm));
+                renderAllCanvases();
+            };
+
+            canvasElement.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                updateFromPointer(e.clientX);
+            });
+            window.addEventListener('mousemove', (e) => {
+                if (isDragging) updateFromPointer(e.clientX);
+            });
+            window.addEventListener('mouseup', () => {
+                isDragging = false;
+            });
+
+            canvasElement.addEventListener('touchstart', (e) => {
+                isDragging = true;
+                if (e.touches.length > 0) updateFromPointer(e.touches[0].clientX);
+            }, { passive: true });
+            canvasElement.addEventListener('touchmove', (e) => {
+                if (isDragging && e.touches.length > 0) updateFromPointer(e.touches[0].clientX);
+            }, { passive: true });
+            window.addEventListener('touchend', () => {
+                isDragging = false;
+            });
+        }
+
+        window.onload = function () {
+            document.getElementById('sliderWavelength').addEventListener('input', (e) => {
+                state.wavelengthNm = parseFloat(e.target.value);
+                state.isWhiteLight = false;
+                state.sourceName = 'چشمه تک‌فام قابل تنظیم';
+                document.getElementById('labelWavelength').textContent = `${state.wavelengthNm.toFixed(1)} nm`;
+                renderAllCanvases();
+                updateDetailedCalculations();
+            });
+
+            document.getElementById('sliderRadiusR').addEventListener('input', (e) => {
+                state.radiusM = parseFloat(e.target.value);
+                document.getElementById('labelRadiusR').textContent = `${state.radiusM.toFixed(2)} m (${Math.round(state.radiusM * 1000)} mm)`;
+                renderAllCanvases();
+                updateDetailedCalculations();
+            });
+
+            document.getElementById('sliderRefractiveN').addEventListener('input', (e) => {
+                state.refractiveIndex = parseFloat(e.target.value);
+                state.mediumName = 'محیط با ضریب شکست دلخواه';
+                document.getElementById('labelRefractiveN').textContent = `n = ${state.refractiveIndex.toFixed(3)}`;
+                renderAllCanvases();
+                updateDetailedCalculations();
+            });
+
+            document.getElementById('sliderGapT0').addEventListener('input', (e) => {
+                state.gapT0Nm = parseFloat(e.target.value);
+                document.getElementById('labelGapT0').textContent = `${state.gapT0Nm} nm`;
+                renderAllCanvases();
+            });
+
+            document.getElementById('sliderMicrometerX').addEventListener('input', (e) => {
+                state.micrometerXmm = parseFloat(e.target.value);
+                renderAllCanvases();
+            });
+
+            document.getElementById('fsSliderMicrometerX').addEventListener('input', (e) => {
+                state.micrometerXmm = parseFloat(e.target.value);
+                renderAllCanvases();
+            });
+
+            // Dragging on both normal and fullscreen eyepiece canvases
+            attachEyepieceDragEvents(document.getElementById('ringsCanvas'));
+            attachEyepieceDragEvents(document.getElementById('fsRingsCanvas'));
+
+            // Keyboard shortcuts (Escape to exit fullscreen, Arrows to nudge micrometer in fullscreen or navigate slides)
+            window.addEventListener('keydown', (e) => {
+                if (state.isFullscreenEyepiece) {
+                    if (e.key === 'Escape') {
+                        closeEyepieceFullscreen();
+                    } else if (e.key === 'ArrowRight') {
+                        nudgeMicrometer(0.005);
+                    } else if (e.key === 'ArrowLeft') {
+                        nudgeMicrometer(-0.005);
+                    }
+                    return;
+                }
+                if (state.activeTab === 'presentation' && state.presViewMode === 'slides') {
+                    if (e.key === 'ArrowLeft') changeSlide(1);
+                    else if (e.key === 'ArrowRight') changeSlide(-1);
+                }
+            });
+
+            // Initial Data & Render
+            autoPopulateLabData();
+            renderAllCanvases();
+            initSlideIndicators();
+            triggerMathJaxTypeset();
+
+            // 60FPS Animation Loop for Live Wave Superposition Oscilloscope
+            function animateWaveLoop() {
+                if (state.activeTab === 'simulator' && !state.isFullscreenEyepiece) {
+                    state.waveAnimPhase = (state.waveAnimPhase + 0.08) % (Math.PI * 2);
+                    renderIntensityProfileCanvas();
+                }
+                requestAnimationFrame(animateWaveLoop);
+            }
+            requestAnimationFrame(animateWaveLoop);
+        };
+    </script>
+</body>
+</html>

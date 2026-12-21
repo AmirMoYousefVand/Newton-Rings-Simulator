@@ -1,0 +1,5 @@
+customtkinter>=5.2
+numpy>=1.24
+Pillow>=10
+arabic-reshaper>=3
+python-bidi>=0.4.2
