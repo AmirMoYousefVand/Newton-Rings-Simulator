@@ -3,14 +3,16 @@ import csv
 from dataclasses import replace
 from math import pi
 from time import perf_counter
+from pathlib import Path
+import webbrowser
 import tkinter as tk
 from tkinter import filedialog
 
 import customtkinter as ctk
 import numpy as np
-from PIL import ImageTk
+from PIL import Image, ImageTk
 
-from config import KIND
+from config import GITHUB_REPO_URL, KIND
 from ui.lab_style import (
     LabTabView,
     ACCENT as BLUE, AMBER as GOLD, EDGE as LINE, INK, MUTED, NIGHT as BG,
@@ -163,7 +165,7 @@ class Lab(ctk.CTk):
             relx=1 if self.fa else 0, x=-18 if self.fa else 18, rely=1, y=-4,
             anchor="se" if self.fa else "sw",
         )
-        self._label(header, self.t("CFU Virtual Laboratory", "آزمایشگاه مجازی دانشگاه فرهنگیان"),
+        self._label(header, self.t("CFU Lab", "آزمایشگاه CFU"),
                     13, color=MUTED).pack(side=self.t("right", "left"), padx=4)
 
         body = ctk.CTkFrame(self.content, fg_color="transparent")
@@ -220,13 +222,29 @@ class Lab(ctk.CTk):
                 self._build_tab(key, tab)
         self.tabs.set(self._tab_names[self.active])
         style_tabs(self.tabs, list(self._tab_names.values()), self.fa)
-        status = self._label(self.content, size=12, color=MUTED)
-        status.pack(fill="x", padx=24, pady=(0, 10))
+        footer = ctk.CTkFrame(self.content, fg_color="transparent")
+        footer.pack(fill="x", padx=16, pady=(0, 8))
+        footer.grid_columnconfigure(1 if self.fa else 0, weight=1)
+        status = self._label(footer, size=12, color=MUTED)
+        status.grid(row=0, column=1 if self.fa else 0, sticky="ew", padx=8)
+        status.bind("<Configure>", lambda event: status.configure(
+            wraplength=max(80, status._reverse_widget_scaling(event.width)-12)))
         self._status = status
+        icon_path = Path(__file__).resolve().parents[1] / "assets" / "github-mark.png"
+        with Image.open(icon_path) as asset:
+            mark = ctk.CTkImage(light_image=asset.convert("RGBA"), size=(16, 16))
+        self.btn_github = self._button(footer, "GitHub", self._open_github_repo, 92)
+        self.btn_github.configure(image=mark, compound="right" if self.fa else "left")
+        decorate_button(self.btn_github)
+        self.btn_github.grid(row=0, column=0 if self.fa else 1)
         if self._message:
             self._notify(*self._message)
         self._update_controls()
         self._render_soon()
+
+    @staticmethod
+    def _open_github_repo():
+        webbrowser.open_new_tab(GITHUB_REPO_URL)
 
     def _change_tab(self):
         selected = self.tabs.get()
@@ -340,7 +358,7 @@ class Lab(ctk.CTk):
             self._build_lesson(tab)
 
     def _build_scope(self, parent, key):
-        canvas = self._canvas(parent, key, 270)
+        canvas = self._canvas(parent, key, 215)
         canvas.bind("<Button-1>", self._scope_pointer)
         canvas.bind("<B1-Motion>", self._scope_pointer)
         canvas.bind("<MouseWheel>", lambda event: self._nudge(.005 if event.delta > 0 else -.005))
@@ -374,8 +392,7 @@ class Lab(ctk.CTk):
                        (self.t("Snap to fringe", "پرش به نوار"), self._snap),
                        (self.t("Record reading", "ثبت خوانده"), self._record),
                    ]
-        for label, command in actions:
-            self._button(row, label, command, 90).pack(side=side, padx=2)
+        self._row(parent, "", actions, columns=len(actions), physical=self.rings)
         hud = self._label(parent, size=12, color=MUTED)
         hud.pack(fill="x", padx=12, pady=(0, 5))
         self._canvases[key + "_hud"] = hud

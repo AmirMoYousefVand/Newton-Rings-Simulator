@@ -78,8 +78,23 @@ def decorate_button(button, name=None, rtl=False):
     if name:
         button.configure(image=glyph(name), compound="right" if rtl else "left")
     canvas = button._canvas
-    canvas.configure(takefocus=1, highlightthickness=1,
-                     highlightbackground=EDGE, highlightcolor=ACCENT)
+    canvas.configure(takefocus=1, highlightthickness=0, borderwidth=0)
+    normal_border = None
+
+    def focus_in(_event):
+        nonlocal normal_border
+        normal_border = (button.cget("border_width"), button.cget("border_color"))
+        button.configure(border_width=max(1, normal_border[0]), border_color=ACCENT)
+
+    def focus_out(_event):
+        nonlocal normal_border
+        if normal_border is not None:
+            width, color = normal_border
+            button.configure(border_width=width, border_color=color)
+            normal_border = None
+
+    canvas.bind("<FocusIn>", focus_in, add="+")
+    canvas.bind("<FocusOut>", focus_out, add="+")
     for event in ("<Return>", "<space>"):
         canvas.bind(event, lambda _event: button.invoke())
 
@@ -112,7 +127,11 @@ def style_tabs(tabview, ordered_names, rtl):
             if segment.cget("values")[index] != name:
                 tabview.move(index, name)
         tabview.set(selected)
-    segment.configure(font=(family(rtl), 11, "bold"))
+    segment.configure(font=(family(rtl), 11, "bold"), border_width=0, corner_radius=12)
+    # Navigation crosses the top of the panel. Its top corners match the
+    # window, and the bottom corners match the card under the tab strip.
+    tabview._configure_segmented_button_background_corners()
+    segment._canvas.configure(highlightthickness=0, borderwidth=0)
 
 
 def tone_header(frame):
