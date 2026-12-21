@@ -74,7 +74,7 @@ class Lab(ctk.CTk):
         self.content = None
         self._message = None
         self._build()
-        self._clock_job = self.after(16, self._animate)
+        self._clock_job = self.after(15, self._animate)
         self.protocol("WM_DELETE_WINDOW", self._close)
 
     def t(self, english, persian):
@@ -924,7 +924,7 @@ class Lab(ctk.CTk):
             self._draw_wave(self._canvases["waves"])
         elif self.running and self.active == "lesson" and self.slide in (1, 5) and "lesson_demo" in self._canvases:
             self._draw_lesson_demo()
-        self._clock_job = self.after(16, self._animate)
+        self._clock_job = self.after(15, self._animate)
 
     def _close(self):
         for job in (self._clock_job, self._redraw_job):
