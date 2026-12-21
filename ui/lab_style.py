@@ -1,6 +1,5 @@
 """Shared CFU typography, optical accent palette, and vector controls."""
 import ctypes
-from functools import lru_cache
 from pathlib import Path
 import sys
 
@@ -42,7 +41,6 @@ def family(rtl):
     return "Vazirmatn" if rtl else "Space Grotesk"
 
 
-@lru_cache(maxsize=32)
 def glyph(name, size=16):
     image = Image.new("RGBA", (96, 96))
     draw = ImageDraw.Draw(image)
@@ -51,14 +49,12 @@ def glyph(name, size=16):
     return ctk.CTkImage(light_image=image, dark_image=image, size=(size, size))
 
 
-@lru_cache(maxsize=4)
 def brand_mark(size=36):
     with Image.open(ASSETS / "identity.png") as src:
         image = src.convert("RGBA")
     return ctk.CTkImage(light_image=image, dark_image=image, size=(size, size))
 
 
-@lru_cache(maxsize=1)
 def spectral_strip():
     image = Image.new("RGB", (360, 4))
     draw = ImageDraw.Draw(image)
