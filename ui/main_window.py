@@ -11,14 +11,18 @@ import numpy as np
 from PIL import ImageTk
 
 from config import KIND
+from ui.lab_style import (
+    LabTabView,
+    ACCENT as BLUE, AMBER as GOLD, EDGE as LINE, INK, MUTED, NIGHT as BG,
+    PANEL as CARD, ACTION, HOVER, SURFACE, DragHandles, decorate_button,
+    brand_mark, family, register_identity, spectral_strip, style_tabs, tone_header,
+)
 from physics.film import Film, linear_fit
 from ui.lessons import RINGS, WEDGE
 from ui.render import pattern, scales
 from utils.localization import shaped
 
 
-BG, CARD, LINE = "#0b131d", "#152233", "#26394c"
-INK, MUTED, BLUE, GOLD = "#e7f0fa", "#9bb2c8", "#55c4eb", "#ffca7e"
 TABS = {
     "scope": ("Eyepiece", "چشمی"),
     "setup": ("Apparatus", "دستگاه"),
@@ -45,6 +49,7 @@ class Lab(ctk.CTk):
         super().__init__(fg_color=BG)
         self.fa = False
         self.rings = KIND == "rings"
+        register_identity(self, "CFU.Optics.NewtonRings" if self.rings else "CFU.Optics.AirWedge")
         self.film = Film(KIND)
         self.position = 0.0
         self.wave_x = 0.0
@@ -69,6 +74,7 @@ class Lab(ctk.CTk):
         self._redraw_job = None
         self._photos = {}
         self._sliders = {}
+        self._choice_buttons = []
         self.geometry("1240x820")
         self.minsize(940, 650)
         self.content = None
@@ -86,16 +92,16 @@ class Lab(ctk.CTk):
                 self.t("Air Wedge Experiment Simulator", "شبیه‌ساز آزمایش گوه هوا"))
 
     def _button(self, parent, text, command, width=78, accent=False):
-        return ctk.CTkButton(
+        button = ctk.CTkButton(
             parent, text=text, command=command, width=width, height=32,
-            fg_color="#146286" if accent else "#21364a", hover_color="#286077",
-            font=(self.t("Segoe UI", "Vazirmatn"), 13),
-
+            fg_color=ACTION if accent else SURFACE, hover_color=HOVER, corner_radius=8,
+            font=(family(self.fa), 13),
         )
+        return button
 
     def _label(self, parent, text="", size=13, weight="normal", color=INK, wrap=0):
         return ctk.CTkLabel(
-            parent, text=text, font=(self.t("Segoe UI", "Vazirmatn"), size, weight),
+            parent, text=text, font=(family(self.fa), size, weight),
             text_color=color, anchor=self.t("w", "e"), justify=self.t("left", "right"),
             wraplength=wrap,
         )
@@ -108,11 +114,14 @@ class Lab(ctk.CTk):
             self._label(parent, text, color=MUTED).pack(fill="x", padx=10, pady=(6, 1))
         row = ctk.CTkFrame(parent, fg_color="transparent")
         row.pack(fill="x", padx=8, pady=2)
-        for index, (label, command) in enumerate(choices):
+        for index, (label, command, *selected) in enumerate(choices):
             offset = index % columns
             col = columns - 1 - offset if self.fa and not physical else offset
             row.grid_columnconfigure(col, weight=1)
-            self._button(row, label, command, width=25).grid(
+            button = self._button(row, label, command, width=25)
+            if selected:
+                self._choice_buttons.append((button, selected[0]))
+            button.grid(
                 row=index // columns, column=col, sticky="ew", padx=2, pady=2,
             )
 
@@ -133,18 +142,26 @@ class Lab(ctk.CTk):
             self.content.destroy()
         self._photos.clear()
         self._sliders.clear()
+        self._choice_buttons.clear()
         self._canvases = {}
         self._status = None
         self.title(self.title_text)
         self.content = ctk.CTkFrame(self, fg_color=BG)
         self.content.pack(fill="both", expand=True)
         header = ctk.CTkFrame(self.content, fg_color=CARD)
+        tone_header(header)
         header.pack(fill="x", padx=16, pady=(14, 8))
-        self._label(header, self.title_text, 24, "bold").pack(
+        ctk.CTkLabel(header, text="", image=brand_mark(42)).pack(side=self.t("left", "right"), padx=(15, 4))
+        self._label(header, self.title_text, 22, "bold").pack(
             side=self.t("left", "right"), padx=18, pady=14
         )
-        self._button(header, self.t("فارسی", "English"), self._toggle_language).pack(
-            side=self.t("right", "left"), padx=15
+        lang_button = self._button(header, self.t("فارسی", "English"), self._toggle_language, 98, True)
+        lang_button.configure(font=("Vazirmatn", 13, "bold"))
+        decorate_button(lang_button, "language", self.fa)
+        lang_button.pack(side=self.t("right", "left"), padx=15)
+        ctk.CTkLabel(header, text="", image=spectral_strip(), height=4).place(
+            relx=1 if self.fa else 0, x=-18 if self.fa else 18, rely=1, y=-4,
+            anchor="se" if self.fa else "sw",
         )
         self._label(header, self.t("CFU Virtual Laboratory", "آزمایشگاه مجازی دانشگاه فرهنگیان"),
                     13, color=MUTED).pack(side=self.t("right", "left"), padx=4)
@@ -159,14 +176,16 @@ class Lab(ctk.CTk):
         controls.grid(row=0, column=controls_col, sticky="nsew", padx=self.t((0, 8), (8, 0)))
         self._section(controls, self.t("Optical settings", "تنظیمات اپتیکی"))
         self._row(controls, self.t("Light source", "منبع نور"),
-                  [(self.t(en, fa), lambda v=v: self._lamp(v)) for en, fa, v in SOURCES])
+                  [(self.t(en, fa), lambda v=v: self._lamp(v),
+                    lambda v=v: self.film.white if v is None else not self.film.white and self.film.wavelength_nm == v)
+                   for en, fa, v in SOURCES])
         self._slider(controls, "wavelength_nm", self.t("Wavelength", "طول موج"), 380, 750, 3700, 1, "nm")
         self._row(controls, self.t("Observation", "شیوهٔ مشاهده"), [
-            (self.t("Reflected", "بازتابی"), lambda: self._optics(transmitted=False)),
-            (self.t("Transmitted", "عبوری"), lambda: self._optics(transmitted=True)),
+            (self.t("Reflected", "بازتابی"), lambda: self._optics(transmitted=False), lambda: not self.film.transmitted),
+            (self.t("Transmitted", "عبوری"), lambda: self._optics(transmitted=True), lambda: self.film.transmitted),
         ])
         self._row(controls, self.t("Film medium", "محیط لایه"), [
-            (self.t(en, fa), lambda n=n: self._optics(index=n)) for en, fa, n in MEDIA
+            (self.t(en, fa), lambda n=n: self._optics(index=n), lambda n=n: self.film.index == n) for en, fa, n in MEDIA
         ])
         self._slider(controls, "index", self.t("Refractive index", "ضریب شکست"), 1, 1.75, 750, 3, "")
         if self.rings:
@@ -190,13 +209,7 @@ class Lab(ctk.CTk):
         self._summary = self._label(controls, color=MUTED, wrap=266)
         self._summary.pack(fill="x", padx=10, pady=10)
 
-        self.tabs = ctk.CTkTabview(
-            body, fg_color=CARD, command=self._change_tab,
-            segmented_button_fg_color="#21364a", segmented_button_selected_color="#146286",
-            segmented_button_selected_hover_color="#286077", segmented_button_unselected_color="#21364a",
-            segmented_button_unselected_hover_color="#286077",
-        )
-        self.tabs._segmented_button.configure(font=(self.t("Segoe UI", "Vazirmatn"), 13))
+        self.tabs = LabTabView(body, command=self._change_tab)
         self.tabs.grid(row=0, column=tabs_col, sticky="nsew")
         self._tab_names = {key: self.t(*copy) for key, copy in TABS.items()}
         keys = reversed(TABS) if self.fa else TABS
@@ -206,6 +219,7 @@ class Lab(ctk.CTk):
             if key == self.active:
                 self._build_tab(key, tab)
         self.tabs.set(self._tab_names[self.active])
+        style_tabs(self.tabs, list(self._tab_names.values()), self.fa)
         status = self._label(self.content, size=12, color=MUTED)
         status.pack(fill="x", padx=24, pady=(0, 10))
         self._status = status
@@ -267,6 +281,10 @@ class Lab(ctk.CTk):
         self._optics(**{name: value for name, value in vars(Film(KIND)).items() if name != "kind"})
 
     def _update_controls(self):
+        for button, selected in self._choice_buttons:
+            active = selected()
+            button.configure(fg_color=ACTION if active else SURFACE,
+                             border_width=1, border_color=BLUE if active else LINE)
         for field, (slider, label, digits, unit) in self._sliders.items():
             val = getattr(self.film, field)
             slider.set(val)
@@ -291,12 +309,13 @@ class Lab(ctk.CTk):
             self._build_scope(tab, "scope")
         elif key == "setup":
             self._section(tab, self.t("Optical bench", "میز اپتیک"))
-            self._label(tab, self.t("Drag the microscope or the optical element to adjust the setup.",
-                                    "برای تنظیم دستگاه، میکروسکوپ یا قطعهٔ اپتیکی را بکشید."),
+            self._label(tab, self.t("Drag a handle or select it and use the arrow keys.",
+                                    "دستگیره را بکشید یا آن را انتخاب کنید و کلیدهای جهت‌دار را بزنید."),
                         color=MUTED).pack(fill="x", padx=10)
             canvas = self._canvas(tab, "setup")
-            canvas.bind("<Button-1>", self._setup_start)
-            canvas.bind("<B1-Motion>", self._setup_drag)
+            self._bench_handles = DragHandles(canvas, self._move_bench_handle, self._render_soon, self._start_bench_handle)
+            canvas.bind("<Button-1>", self._bench_handles.press)
+            canvas.bind("<B1-Motion>", self._bench_handles.drag)
             self._row(tab, "", [(self.t("Reset bench", "بازنشانی میز"), self._reset_bench)], columns=1)
         elif key == "waves":
             self._section(tab, self.t("Normalized intensity and interfering waves", "شدت نرمال‌شده و موج‌های تداخلی"))
@@ -366,6 +385,7 @@ class Lab(ctk.CTk):
             return
         self.full = ctk.CTkToplevel(self, fg_color=CARD)
         self.full.title(self.title_text)
+        register_identity(self.full, "CFU.Optics.NewtonRings" if self.rings else "CFU.Optics.AirWedge")
         self.full.protocol("WM_DELETE_WINDOW", self._close_full)
         self.full.bind("<Escape>", lambda _: self._close_full())
         self.full.attributes("-fullscreen", True)
@@ -520,22 +540,25 @@ class Lab(ctk.CTk):
             return
         self._notify("CSV saved.", "فایل CSV ذخیره شد.")
 
-    def _setup_start(self, event):
-        self._bench_x = event.x
-        self._bench_y = event.y
-        self._bench_target = "scope" if event.y < event.widget.winfo_height() * .55 else "optic"
+    def _start_bench_handle(self, _key):
         self._bench_position = self.position
         self._bench_film = self.film
 
-    def _setup_drag(self, event):
-        if self._bench_target == "scope":
-            self._set_position(self._bench_position + (event.x - self._bench_x) * 8 / event.widget.winfo_width())
-        elif self.rings:
-            self._optics(gap_nm=round(max(0, min(350, self._bench_film.gap_nm + self._bench_y - event.y))))
-        else:
-            width = event.widget.winfo_width()
-            self._optics(spacer_um=round(max(10, min(150, self._bench_film.spacer_um + self._bench_y - event.y)), 1),
-                         length_mm=round(max(20, min(100, self._bench_film.length_mm + (event.x - self._bench_x)*80/width))))
+    def _move_bench_handle(self, key, dx, dy):
+        film = self._bench_film
+        width = max(1, self._canvases["setup"].winfo_width())
+        if key == "scope":
+            self._set_position(self._bench_position + 20 * dx / width)
+        elif key == "lamp":
+            self._lamp(round(float(np.clip(film.reference_nm + 2*dx, 380, 750)), 1))
+        elif key == "gap":
+            self._optics(gap_nm=round(float(np.clip(film.gap_nm - 7*dy, 0, 350))))
+        elif key == "curvature":
+            self._optics(radius_m=round(float(np.clip(film.radius_m + 2.5*dx/width, .4, 2.5)), 2))
+        elif key == "spacer":
+            self._optics(spacer_um=round(float(np.clip(film.spacer_um - dy, 10, 150)), 1))
+        elif key == "length":
+            self._optics(length_mm=round(float(np.clip(film.length_mm + 100*dx/width, 20, 100))))
 
     def _reset_bench(self):
         self._reset()
@@ -808,13 +831,19 @@ class Lab(ctk.CTk):
         cv = self._canvases["setup"]
         cv.delete("all")
         w, h = cv.winfo_width(), cv.winfo_height()
-        axis, plate, left, right = w*.51, h*.72, w*.20, w*.81
+        axis, plate, left = w*.51, h*.69, w*.21
+        right = w*.81 if self.rings else w*(.58 + .28 * (self.film.length_mm-20)/80)
+        for x in range(32, w, 28):
+            for y in range(22, h, 28):
+                cv.create_oval(x-1, y-1, x+1, y+1, fill="#203349", outline="")
+        cv.create_rectangle(w*.10, plate+6, w*.90, plate+31, fill="#0e1e30", outline="")
+        cv.create_line(w*.1, plate+29, w*.9, plate+29, fill=LINE, width=2)
         scope = axis + self.position*w*.05
         cv.create_line(w*.12, plate+24, w*.90, plate+24, fill=LINE, width=7)
         cv.create_rectangle(left, plate-1, right, plate+17, fill="#26475d", outline=BLUE)
         if self.rings:
             points = np.linspace(left, right, 81)
-            sag = plate-5-self.film.gap_nm*.04-((points-axis)/w)**2*h*.55
+            sag = plate-5-self.film.gap_nm*.04-((points-axis)/w)**2*h*.55/self.film.radius_m
             cv.create_polygon([left, plate-h*.22, right, plate-h*.22] + list(
                 np.column_stack((points[::-1], sag[::-1])).ravel()), fill="#234158", outline=BLUE)
             geometry = f"R = {self.film.radius_m:.2f} m    t₀ = {self.film.gap_nm:.0f} nm"
@@ -835,6 +864,17 @@ class Lab(ctk.CTk):
         self._chart_text(cv, w*.15, h*.27, "Lamp", "لامپ")
         self._chart_text(cv, axis, min(h-12, plate+48), geometry, fill=GOLD)
         self._chart_text(cv, axis, min(h-26, plate+35), "Exaggerated cross section", "برش مقطع با بزرگ‌نمایی ضخامت")
+        positions = {"scope": (scope, h * .17), "lamp": (w*.15, h*.40)}
+        if self.rings:
+            positions.update(gap=(axis, plate-7-self.film.gap_nm*.04),
+                             curvature=(right-18, plate-h*.22))
+            self._chart_text(cv, axis-46, plate-10, "Gap", "شکاف")
+            self._chart_text(cv, right-18, plate-h*.22-20, "Curvature", "انحنا")
+        else:
+            positions.update(spacer=(right-5, top+1), length=(right, plate+26))
+            self._chart_text(cv, right-28, top-16, "Spacer", "فاصله‌گذار", anchor="e")
+            self._chart_text(cv, right+13, plate+27, "Length", "طول", anchor="w")
+        self._bench_handles.draw(positions)
 
     def _draw_data(self, key):
         cv = self._canvases[key]
