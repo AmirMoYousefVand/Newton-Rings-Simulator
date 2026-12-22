@@ -1,0 +1,28 @@
+@font-face{font-family:Vazirmatn;src:url(fonts/vazirmatn.woff2) format("woff2");font-weight:300 500;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(fonts/vazirmatn-bold.woff2) format("woff2");font-weight:600 900;font-display:swap}
+.legacy-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem;background:#091829;padding:.35rem .65rem;border-block-end:1px solid #324c62}
+.legacy-nav a{display:inline-flex;align-items:center;min-block-size:44px;padding:.2rem .8rem;color:#b9f4fc;background:#14273d;text-decoration:none;border-radius:.7rem;border:1px solid #38526a}
+.in-workbench .legacy-nav{display:none}
+body,main,section,header,header>div,header nav,footer>div{min-inline-size:0;max-inline-size:100%}
+header nav{flex-wrap:wrap;justify-content:center}
+button,select,input[type=range]{min-block-size:44px}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid #76e8fa;outline-offset:-2px;border-radius:.55rem}
+.glass-card,.canvas-shell{background-clip:padding-box;min-inline-size:0}
+canvas{max-inline-size:100%;display:block;border-radius:inherit}
+#apparatusCanvas{block-size:auto;touch-action:none}
+#ringsCanvas,#fringesCanvas,#fsRingsCanvas,#fsFringesCanvas{touch-action:none}
+input[type=range],mjx-container[display=true],.overflow-x-auto{max-inline-size:100%}
+mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding-block:.15rem}
+footer a{display:inline-flex;min-block-size:44px;align-items:center;color:#a5e9f6}
+#toastNotification{left:auto;right:12px;max-inline-size:calc(100vw - 24px);pointer-events:none}
+@media(max-width:768px){
+  header.sticky{position:static}
+  header nav>button{flex:1 1 auto}
+  .grid>*{min-inline-size:0}
+  .glass-card{max-inline-size:100%}
+  .fixed [class*="max-w-"]{max-inline-size:calc(100vw - 18px)}
+  #tab-waves .glass-card>div:first-child>div{min-inline-size:0;max-inline-size:100%}
+  #tab-waves .glass-card>div:first-child>div.flex{flex-wrap:wrap}
+  #tab-waves h2{display:block;white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-height:550px){.fixed:has(#fsRingsCanvas),.fixed:has(#fsFringesCanvas){overflow:auto;align-items:start}}

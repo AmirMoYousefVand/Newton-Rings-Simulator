@@ -5,13 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>شبیه‌ساز جامع و مقاله علمی آزمایش اپتیکی حلقه‌های نیوتون | Newton's Rings Lab</title>
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="web-assets/legacy-utilities.css">
     <!-- Google Font: Vazirmatn -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="web-assets/fontawesome/css/legacy-icons.css">
 
     <!-- MathJax v3 Configuration & Script for Full LaTeX Support -->
     <script>
@@ -35,34 +32,9 @@
             }
         };
     </script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script id="MathJax-script" async src="web-assets/mathjax/tex-mml-chtml.js"></script>
 
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Vazirmatn', 'sans-serif'],
-                    },
-                    colors: {
-                        slate: {
-                            850: '#152033',
-                            900: '#0f172a',
-                            950: '#080d1a',
-                        },
-                        pastel: {
-                            cyan: '#38bdf8',
-                            purple: '#c084fc',
-                            emerald: '#34d399',
-                            amber: '#fbbf24',
-                            rose: '#fb7185'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    
 
     <style>
         * {
@@ -180,8 +152,11 @@
                 #ff0000 100%);
         }
     </style>
+    <link rel="icon" href="web-assets/identity.ico">
+    <link rel="stylesheet" href="web-assets/legacy-fixes.css">
 </head>
 <body class="min-h-screen flex flex-col selection:bg-sky-500 selection:text-slate-950">
+<div class="legacy-nav" aria-label="نسخه‌های کارگاه"><a href="./?lang=fa" target="_top">کارگاه دوزبانه</a> <a href="./?lang=en" target="_top" lang="en">English workbench</a></div><script>if(window.self!==window.top)document.documentElement.classList.add("in-workbench");</script>
 
     <!-- Top Header & Navigation -->
     <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
@@ -240,7 +215,7 @@
     </header>
 
     <!-- Custom Toast / Notification Banner -->
-    <div id="toastNotification" class="fixed bottom-5 left-5 z-[100] hidden transform transition-all duration-300 translate-y-2 opacity-0">
+    <div id="toastNotification" role="status" aria-live="polite" class="fixed bottom-5 left-5 z-[100] hidden transform transition-all duration-300 translate-y-2 opacity-0">
         <div class="bg-slate-800/95 border border-sky-400/40 text-slate-100 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 backdrop-blur-md">
             <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
             <span id="toastMessage" class="text-xs sm:text-sm font-medium"></span>
@@ -1421,7 +1396,7 @@
             <span>شبیه‌ساز آزمایشگاه اپتیک موجی — آزمایش حلقه‌های نیوتون </span>
             <span>ساخته شده توسط امیرمحمد یوسفوند 🏎❤️</span>
         </div>
-    </footer>
+    <a href="https://github.com/AmirMoYousefVand/Newton-Rings-Simulator" target="_blank" rel="noopener">مخزن پروژه در گیت‌هاب</a></footer>
 
     <!-- ======================================================================= -->
     <!-- JAVASCRIPT ENGINE: PHYSICS SIMULATION, FULLSCREEN & LATEX CALCULATIONS  -->
@@ -1638,6 +1613,10 @@
         function snapFullscreenRing(side) {
             const m = parseInt(document.getElementById('fsRecordRingOrderSelect').value, 10);
             const r_mm = getExactDarkRingRadiusMm(m);
+            if (r_mm === null || r_mm > 4) {
+                showToast('کمینهٔ این مرتبه وجود ندارد یا بیرون از میدان دید است.', 'fa-triangle-exclamation text-amber-400');
+                return;
+            }
             state.micrometerXmm = side === 'right' ? r_mm : -r_mm;
             document.getElementById('sliderMicrometerX').value = state.micrometerXmm;
             document.getElementById('fsSliderMicrometerX').value = state.micrometerXmm;
@@ -2776,19 +2755,21 @@
 
         function getExactDarkRingRadiusMm(m) {
             const effLambdaNm = state.isWhiteLight ? 550.0 : state.wavelengthNm;
-            let requiredSagittaNm = (m * effLambdaNm) / (2.0 * state.refractiveIndex) - state.gapT0Nm;
-            while (requiredSagittaNm <= 0) {
-                m++;
-                requiredSagittaNm = (m * effLambdaNm) / (2.0 * state.refractiveIndex) - state.gapT0Nm;
-            }
+            const order = state.mode === 'reflected' ? m : m - 0.5;
+            const requiredSagittaNm = order * effLambdaNm / (2.0 * state.refractiveIndex) - state.gapT0Nm;
+            if (requiredSagittaNm < 0) return null;
             const R_mm = state.radiusM * 1000.0;
             const sagitta_mm = requiredSagittaNm * 1e-6;
-            return Math.sqrt(Math.max(0, 2.0 * R_mm * sagitta_mm));
+            return Math.sqrt(sagitta_mm * (2.0 * R_mm - sagitta_mm));
         }
 
         function snapToDarkRing(side) {
             const m = parseInt(document.getElementById('quickRingSelect').value, 10);
             const r_mm = getExactDarkRingRadiusMm(m);
+            if (r_mm === null || r_mm > 4) {
+                showToast('کمینهٔ این مرتبه وجود ندارد یا بیرون از میدان دید است.', 'fa-triangle-exclamation text-amber-400');
+                return;
+            }
             state.micrometerXmm = side === 'right' ? r_mm : -r_mm;
             syncRingOrderSelects(Math.min(8, m));
             renderAllCanvases();
@@ -2811,16 +2792,16 @@
             renderRegressionChart();
         }
 
-        function autoPopulateLabData() {
+        function autoPopulateLabData(quiet = false) {
             for (let m = 1; m <= 8; m++) {
                 const exactR = getExactDarkRingRadiusMm(m);
                 const jitterR = (Math.random() - 0.5) * 0.0025;
                 const jitterL = (Math.random() - 0.5) * 0.0025;
-                state.labData[m].xR = exactR + jitterR;
-                state.labData[m].xL = -exactR + jitterL;
+                state.labData[m].xR = exactR === null || exactR > 4 ? null : exactR + jitterR;
+                state.labData[m].xL = exactR === null || exactR > 4 ? null : -exactR + jitterL;
             }
             renderRegressionChart();
-            showToast('داده‌های هر ۸ حلقه تاریک ثبت و محاسبات LaTeX به‌روزرسانی شد.');
+            if (!quiet) showToast('داده‌های حلقه‌های موجود و محاسبات LaTeX به‌روزرسانی شدند.');
         }
 
         function clearLabData() {
@@ -3015,7 +2996,7 @@
             });
 
             // Initial Data & Render
-            autoPopulateLabData();
+            autoPopulateLabData(true);
             renderAllCanvases();
             initSlideIndicators();
             triggerMathJaxTypeset();
@@ -3031,5 +3012,6 @@
             requestAnimationFrame(animateWaveLoop);
         };
     </script>
+<script src="web-assets/rings-bench.js"></script>
 </body>
 </html>
